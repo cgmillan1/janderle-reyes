@@ -608,6 +608,92 @@ textarea.short{min-height:150px}
 @keyframes glint{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(170px)}}
 .altar.tap .a-ring{animation:ring 1s var(--ease-out) .12s}
 @keyframes ring{0%{opacity:.9;transform:scale(.5);stroke-width:3}100%{opacity:0;transform:scale(3.4);stroke-width:.4}}
+
+/* ---------- studio: clients grouped by stage ---------- */
+.st-review{--st:#3F6FB0;--stbg:#EEF3FB}
+.st-active{--st:#8E6E25;--stbg:#FFF4D6}
+.st-done{--st:#1E6B45;--stbg:#E7F4EC}
+.status.done{background:#E7F4EC;color:#1E6B45;border-color:#BFE1CC}
+.status.draft{background:#FFF4D6;color:#6B4E00;border-color:#F0D58A}
+.side{gap:.2rem;padding:1rem .8rem 2rem}
+.side .search{display:block;margin:.6rem .2rem .2rem}
+.side .search input{width:100%;font:inherit;font-size:.92rem;padding:.6rem .8rem;border:1px solid var(--vein);border-radius:8px;background:#FBFAF7}
+.side .search input:focus{outline:2px solid var(--gold);outline-offset:1px;background:#fff}
+.seg{display:grid;grid-template-columns:repeat(4,auto);gap:2px;background:#F0EEE9;border-radius:9px;padding:3px;margin:.6rem .2rem .4rem}
+.seg button{all:unset;cursor:pointer;text-align:center;font-size:.8rem;padding:.45rem .3rem;border-radius:7px;color:#555;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.seg button b{font-weight:700;margin-left:.15rem;color:#888}
+.seg button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button[aria-selected="true"] b{color:var(--ink)}
+.seg button:focus-visible{outline:2px solid var(--gold)}
+.grp{margin-top:.9rem}
+.grp h2{display:flex;align-items:center;gap:.5rem;font-family:var(--body);font-size:.85rem;font-weight:700;color:#333;margin:.2rem .4rem .1rem}
+.grp h2 b{font-weight:500;color:#888}
+.grp .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--st)}
+.grp .hint{font-size:.75rem;color:#888;margin:0 .4rem .4rem}
+.grp .none{font-size:.82rem;color:#999;margin:.2rem .4rem .6rem}
+.side button.item,.todo-i{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:.7rem;align-items:center;width:100%;padding:.6rem .5rem;border-radius:8px;transition:background-color .15s ease}
+.side button.item:hover,.todo-i:hover{background:#F2F0EB}
+.side button.item[aria-current="true"]{background:#EDEAE3}
+.side button.item:focus-visible,.todo-i:focus-visible{outline:2px solid var(--gold)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;background:var(--stbg);color:var(--st);border:1px solid color-mix(in srgb,var(--st) 25%,transparent)}
+.meta{display:grid;gap:.1rem;min-width:0}
+.meta .nm{font-size:.92rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .nm em{font-style:normal;font-size:.68rem;color:#999;border:1px solid #E4E1DA;border-radius:4px;padding:0 .3rem;margin-left:.4rem;vertical-align:1px}
+.meta .nx{font-size:.78rem;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.when{font-size:.75rem;color:#999}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.2rem}
+.pipe-c{all:unset;box-sizing:border-box;cursor:pointer;border-radius:10px;padding:1rem;background:var(--stbg);border:1px solid color-mix(in srgb,var(--st) 22%,transparent);display:grid;gap:.15rem;transition:transform .16s var(--ease-out)}
+.pipe-c:active{transform:scale(.98)}
+.pipe-c:focus-visible{outline:2px solid var(--gold)}
+.pipe-c b{font-family:var(--display);font-weight:400;font-size:var(--step-2);color:var(--st);line-height:1}
+.pipe-c span{font-weight:700;font-size:.9rem}
+.pipe-c small{font-size:.75rem;color:#666}
+.todo{display:grid;gap:.2rem}
+.todo-i{grid-template-columns:38px minmax(0,1fr) auto}
+.head-act{display:flex;flex-wrap:wrap;gap:.5rem}
+.stepper{list-style:none;padding:0;margin:1.4rem 0 .4rem;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.stepper li{display:grid;justify-items:center;gap:.4rem;font-size:.75rem;color:#999;position:relative;text-align:center}
+.stepper li::before{content:"";position:absolute;top:7px;left:-50%;right:50%;height:2px;background:#E4E1DA;z-index:0}
+.stepper li:first-child::before{display:none}
+.stepper li.past::before,.stepper li.now::before{background:var(--gold)}
+.stepper i{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #D8D4CB;position:relative;z-index:1}
+.stepper li.past i{background:var(--gold);border-color:var(--gold)}
+.stepper li.now i{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.2)}
+.stepper li.now{color:var(--ink);font-weight:700}
+.nextline{font-size:.85rem;color:#555;margin:.6rem 0 0;text-align:center}
+.back-list{display:none}
+#studio-main:focus{outline:none}
+
+/* ---------- mobile: one screen at a time ---------- */
+@media (max-width:980px){
+  .studio{display:block;min-height:0}
+  .side{max-height:none;overflow:visible;border:0;background:transparent;padding:1rem}
+  .studio[data-mode="list"] .main{display:none}
+  .studio[data-mode="detail"] .side{display:none}
+  .main{padding:1rem}
+  .back-list{all:unset;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:#555;padding:.4rem 0}
+  .back-list::before{content:"";width:.5rem;height:.5rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:.5rem;display:inline-block}
+  .seg{grid-template-columns:repeat(4,1fr)}
+  .side button.item{background:#fff;border:1px solid #EFEDE8;margin-bottom:.35rem}
+  .pipe{grid-template-columns:1fr}
+  .pipe-c{grid-template-columns:auto 1fr;align-items:center;column-gap:1rem}
+  .pipe-c b{grid-row:span 2}
+  .pipe-c small{grid-column:2}
+  .client-head{flex-direction:column}
+  .head-act .btn{flex:1 1 auto}
+  .card{padding:1rem}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi b{font-size:var(--step-1)}
+  .bar-row{grid-template-columns:minmax(0,1fr) 72px 22px;gap:.5rem;font-size:.8rem}
+  .ovbars .bar-row{grid-template-columns:96px minmax(0,1fr) 26px}
+  .editor .actions{flex-direction:column}
+  .editor .actions .btn{width:100%}
+  .raw{max-height:260px}
+  .radar{max-width:100%}
+}
+@media (max-width:420px){.seg button{font-size:.72rem;padding:.45rem .15rem}.stepper li{font-size:.68rem}}
+@media (max-width:860px){.oil .bottle .inset{right:0}}
+@media (min-width:981px){.studio{grid-template-columns:330px minmax(0,1fr)}}
 </style>
 </head>
 <body class="intro-on" data-active="site">
@@ -830,7 +916,7 @@ textarea.short{min-height:150px}
   </div>
   <div class="studio">
     <aside class="side" id="side" aria-label="Clients"></aside>
-    <section class="main" id="studio-main" aria-live="polite"></section>
+    <section class="main" id="studio-main" tabindex="-1"></section>
   </div>
 </div>
 
@@ -1030,7 +1116,12 @@ es:{
 
 /* ---------- studio strings ---------- */
 const S={
-en:{clients:"Clients",overview:"Overview",sample:"Sample",status:{new:"New",draft:"Draft",sent:"Sent"},
+en:{clients:"Clients",overview:"Overview",sample:"Sample",status:{new:"New",draft:"Writing",sent:"Sent",done:"Completed"},
+ stages:{all:"All",review:"To review",active:"Active",done:"Completed"},
+ stageHint:{review:"Answered, waiting for your assessment",active:"Assessment in progress or sent, working together",done:"Process finished"},
+ next:{new:"Review answers and write assessment",draft:"Finish and send the assessment",sent:"Follow up and book a session",done:"Completed"},
+ steps:["Answered","Writing","Sent","Completed"],search:"Search clients",backList:"All clients",noClients:"No clients in this stage yet.",
+ markDone:"Mark as completed",reopen:"Reopen",openReport:"Open report",pending:"Needs your attention",nothingPending:"You're all caught up.",
  balance:"Balance score",strong:"Strongest",weak:"Needs attention",gap:"Gap",of10:"out of 10",
  wheel:"Balance wheel",vsAvg:"compared with all clients",client:"This client",avg:"All clients average",answers:"Answers, question by question",
  explore:"Free exploration",themes:"Themes Janderle can look into",words:"Words that repeat",vision:"Vision for 90 days",focus:"Wants to start with",
@@ -1039,7 +1130,12 @@ en:{clients:"Clients",overview:"Overview",sample:"Sample",status:{new:"New",draf
  ovH:"All assessments",total:"Assessments",avgP:"Average by pillar",lowest:"Most common pillar needing attention",
  none:"Nothing found in this category.",submitted:"Submitted",
  cats:{colors:"Colors",nature:"Nature and animals",symbols:"Symbols and objects",art:"Music, film and art",places:"Places",emotions:"Emotions",values:"Values and beliefs",dreams:"Dreams and aspirations",talents:"Talents and interests",memories:"Memories and patterns"}},
-es:{clients:"Clientes",overview:"Resumen",sample:"Ejemplo",status:{new:"Nueva",draft:"Borrador",sent:"Enviada"},
+es:{clients:"Clientes",overview:"Resumen",sample:"Ejemplo",status:{new:"Nueva",draft:"Escribiendo",sent:"Enviada",done:"Terminada"},
+ stages:{all:"Todos",review:"Por revisar",active:"Activos",done:"Terminados"},
+ stageHint:{review:"Ya contestaron, falta tu evaluación",active:"Evaluación en proceso o enviada, trabajando juntas",done:"Proceso terminado"},
+ next:{new:"Revisar respuestas y escribir la evaluación",draft:"Terminar y enviar la evaluación",sent:"Dar seguimiento y agendar sesión",done:"Terminado"},
+ steps:["Contestó","Escribiendo","Enviada","Terminada"],search:"Buscar clientes",backList:"Todos los clientes",noClients:"Todavía no hay clientes en esta etapa.",
+ markDone:"Marcar como terminada",reopen:"Reabrir",openReport:"Abrir reporte",pending:"Necesitan tu atención",nothingPending:"Estás al día.",
  balance:"Puntaje de balance",strong:"Más fuerte",weak:"Necesita atención",gap:"Diferencia",of10:"de 10",
  wheel:"Rueda de balance",vsAvg:"comparada con todos los clientes",client:"Este cliente",avg:"Promedio de todos",answers:"Respuestas, pregunta por pregunta",
  explore:"Exploración libre",themes:"Temas que Janderle puede explorar",words:"Palabras que se repiten",vision:"Visión a 90 días",focus:"Quiere empezar con",
@@ -1126,6 +1222,9 @@ const SEED=[
    s:[3,2,5,4,7,5,6,7],vision:"Quiero sentir paz, saber para qué estoy aquí y tener una rutina de oración.",focus:"spiritual"}}
 ];
 
+SEED.push({id:"s5",sample:true,name:"Mariana López",email:"mariana@example.com",lang:"es",date:"2026-11-10",status:"done",
+  a:{free:"Azul marino y blanco. El mar, las ballenas, los faros. Música de piano. Me encanta enseñar a niños y organizar eventos. Valoro la familia y la fe. Sueño con escribir un libro para niños.",
+   s:[8,7,6,7,6,7,9,8],vision:"Seguir con mi rutina de caminar y escribir una hora cada sábado.",focus:"intellectual"}});
 /* ================= HELPERS ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1135,6 +1234,7 @@ let lang="en";try{const s=localStorage.getItem("jr-lang");if(s)lang=s}catch(e){}
 const t=k=>T[lang][k]??T.en[k]??k;
 function store(){try{const v=JSON.parse(localStorage.getItem("jr-clients")||"null");if(Array.isArray(v))return v}catch(e){}return SEED.map(c=>JSON.parse(JSON.stringify(c)))}
 let CLIENTS=store();
+SEED.forEach(sd=>{if(!CLIENTS.find(c=>c.id===sd.id))CLIENTS.push(JSON.parse(JSON.stringify(sd)))});
 function persist(){try{localStorage.setItem("jr-clients",JSON.stringify(CLIENTS))}catch(e){}}
 function scores(c){const s=c.a.s;return{spiritual:(s[0]+s[1])/2,intellectual:(s[2]+s[3])/2,physical:(s[4]+s[5])/2,social:(s[6]+s[7])/2}}
 const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
@@ -1314,27 +1414,44 @@ function makeDraft(c,l=c.lang){
 }
 
 /* ================= STUDIO ================= */
-let sel="overview";
+let sel="overview",stageF="all",query="",mode="list";
+const STAGE={new:"review",draft:"active",sent:"active",done:"done"};
+const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+function byStage(st){return CLIENTS.filter(c=>STAGE[c.status]===st).sort((a,b)=>b.date.localeCompare(a.date))}
+function itemHTML(c,L){return `<button class="item" type="button" data-id="${c.id}" aria-current="${sel===c.id}">
+  <span class="av st-${STAGE[c.status]}">${esc(initials(c.name))}</span>
+  <span class="meta"><span class="nm">${esc(c.name)}${c.sample?`<em>${esc(L.sample)}</em>`:""}</span><span class="nx">${esc(L.next[c.status])}</span></span>
+  <span class="when">${esc(c.date.slice(5).replace("-","/"))}</span></button>`}
 function renderStudio(){
-  const L=S[lang];
-  $("#side").innerHTML=`<button class="ov" type="button" data-id="overview" aria-current="${sel==="overview"}">${esc(L.overview)}</button><h2>${esc(L.clients)} (${CLIENTS.length})</h2>`+
-    CLIENTS.map(c=>{const sc=scores(c);return `<button class="item" type="button" data-id="${c.id}" aria-current="${sel===c.id}">
-      <div style="width:40px">${radar(sc,{size:80,labels:false})}</div>
-      <div><div class="nm">${esc(c.name)}</div><div class="dt">${esc(c.date)}${c.sample?` · ${esc(L.sample)}`:""}</div></div>
-      <span class="status ${c.status}">${esc(L.status[c.status])}</span></button>`}).join("");
-  $$("#side [data-id]").forEach(b=>b.addEventListener("click",()=>{sel=b.dataset.id;history.replaceState(null,"",sel==="overview"?"#studio":"#studio/"+sel);renderStudio()}));
+  const L=S[lang],q=norm(query.trim());
+  const match=c=>!q||norm(c.name+" "+c.email).includes(q);
+  const counts={review:byStage("review").length,active:byStage("active").length,done:byStage("done").length};
+  const groups=(stageF==="all"?["review","active","done"]:[stageF]).map(st=>{const list=byStage(st).filter(match);
+    return `<section class="grp"><h2><span class="dot st-${st}"></span>${esc(L.stages[st])} <b>${list.length}</b></h2>
+      <p class="hint">${esc(L.stageHint[st])}</p>${list.map(c=>itemHTML(c,L)).join("")||`<p class="none">${esc(L.noClients)}</p>`}</section>`}).join("");
+  $("#side").innerHTML=`<button class="ov" type="button" data-id="overview" aria-current="${sel==="overview"}">${esc(L.overview)}</button>
+    <label class="search"><span class="sr">${esc(L.search)}</span><input type="search" id="cq" placeholder="${esc(L.search)}" value="${esc(query)}"></label>
+    <div class="seg" role="tablist" aria-label="${esc(L.clients)}">${["all","review","active","done"].map(st=>`<button type="button" role="tab" aria-selected="${stageF===st}" data-st="${st}">${esc(L.stages[st])}${st!=="all"?` <b>${counts[st]}</b>`:""}</button>`).join("")}</div>
+    ${groups}`;
+  $$("#side [data-id]").forEach(b=>b.addEventListener("click",()=>openClient(b.dataset.id)));
+  $$("#side [data-st]").forEach(b=>b.addEventListener("click",()=>{stageF=b.dataset.st;renderStudio()}));
+  const cq=$("#cq");cq.addEventListener("input",()=>{query=cq.value;const pos=cq.selectionStart;renderStudio();const n=$("#cq");n.focus();n.setSelectionRange(pos,pos)});
   const m=$("#studio-main");
   if(sel==="overview"||!CLIENTS.find(c=>c.id===sel)){sel="overview";m.innerHTML=overviewHTML();}
   else m.innerHTML=clientHTML(CLIENTS.find(c=>c.id===sel));
+  $(".studio").dataset.mode=mode;
   bindStudio();
 }
+function openClient(id){sel=id;mode="detail";history.replaceState(null,"",id==="overview"?"#studio":"#studio/"+id);renderStudio();scrollTo({top:0,behavior:"instant"});$("#studio-main").focus({preventScroll:true})}
 function barRow(label,v,col,tip,w="140px"){return `<div class="bar-row"><span class="q">${esc(label)}</span><span class="bar-track" data-tip="${esc(tip)}"><span class="bar-fill" style="width:${v*10}%;--c:${col}"></span></span><b>${fmt(v)}</b></div>`}
 function overviewHTML(){
   const L=S[lang],av=avgScores(),low={spiritual:0,intellectual:0,physical:0,social:0};
   CLIENTS.forEach(c=>{const s=scores(c);low[[...ORDER].sort((a,b)=>s[a]-s[b])[0]]++});
-  const bal=ORDER.reduce((a,p)=>a+av[p],0)/4,cnt={new:0,draft:0,sent:0};CLIENTS.forEach(c=>cnt[c.status]++);
-  return `<div class="card"><div class="client-head"><div><h2>${esc(L.ovH)}</h2><p class="sub">${CLIENTS.length} ${esc(L.total.toLowerCase())}</p></div></div></div>
-  <div class="kpis"><div class="kpi"><b>${CLIENTS.length}</b><span>${esc(L.total)}</span></div><div class="kpi"><b>${cnt.new}</b><span>${esc(L.status.new)}</span></div><div class="kpi"><b>${cnt.draft}</b><span>${esc(L.status.draft)}</span></div><div class="kpi"><b>${fmt(Math.round(bal*10)/10)}</b><span>${esc(L.balance)} (${esc(L.avg.toLowerCase())})</span></div></div>
+  const pend=CLIENTS.filter(c=>c.status==="new"||c.status==="draft").sort((a,b)=>a.date.localeCompare(b.date));
+  return `<button class="back-list" type="button" data-back>${esc(L.backList)}</button>
+  <div class="card"><div class="client-head"><div><h2>${esc(L.ovH)}</h2><p class="sub">${CLIENTS.length} ${esc(L.total.toLowerCase())}</p></div></div>
+    <div class="pipe">${["review","active","done"].map(st=>`<button type="button" class="pipe-c st-${st}" data-go="${st}"><b>${byStage(st).length}</b><span>${esc(L.stages[st])}</span><small>${esc(L.stageHint[st])}</small></button>`).join("")}</div></div>
+  <div class="card"><h3>${esc(L.pending)}</h3>${pend.length?`<div class="todo">${pend.map(c=>`<button type="button" class="todo-i" data-id="${c.id}"><span class="av st-${STAGE[c.status]}">${esc(initials(c.name))}</span><span class="meta"><span class="nm">${esc(c.name)}</span><span class="nx">${esc(L.next[c.status])}</span></span><span class="status ${c.status}">${esc(L.status[c.status])}</span></button>`).join("")}</div>`:`<p class="empty">${esc(L.nothingPending)}</p>`}</div>
   <div class="grid2"><div class="card"><h3>${esc(L.avgP)}</h3>${radar(av,{size:360})}</div>
   <div class="card"><h3>${esc(L.avgP)}</h3><div class="bars ovbars">${ORDER.map(p=>barRow(pname(p),Math.round(av[p]*10)/10,PHEX[p],`${pname(p)}: ${fmt(Math.round(av[p]*10)/10)}/10`)).join("")}</div>
   <h3 style="margin-top:2rem">${esc(L.lowest)}</h3><div class="bars ovbars">${ORDER.map(p=>`<div class="bar-row"><span class="q">${esc(pname(p))}</span><span class="bar-track" data-tip="${esc(pname(p))}: ${low[p]}"><span class="bar-fill" style="width:${CLIENTS.length?low[p]/CLIENTS.length*100:0}%;--c:${PHEX[p]}"></span></span><b>${low[p]}</b></div>`).join("")}</div></div></div>`;
@@ -1344,7 +1461,12 @@ function clientHTML(c){
   const bal=ORDER.reduce((a,p)=>a+sc[p],0)/4,gap=sc[sorted[0]]-sc[sorted[3]];
   const {found,top}=analyze(c.a.free);
   const d=c.draft||makeDraft(c);
-  return `<div class="card"><div class="client-head"><div><h2>${esc(c.name)}</h2><p class="sub">${esc(L.submitted)} ${esc(c.date)} &nbsp; ${esc(c.email)}${c.sample?` &nbsp; (${esc(L.sample)})`:""}</p></div><span class="status ${c.status}">${esc(L.status[c.status])}</span></div></div>
+  const stepI={new:0,draft:1,sent:2,done:3}[c.status];
+  return `<button class="back-list" type="button" data-back>${esc(L.backList)}</button>
+  <div class="card"><div class="client-head"><div><h2>${esc(c.name)}</h2><p class="sub">${esc(L.submitted)} ${esc(c.date)}<br>${esc(c.email)}${c.sample?` (${esc(L.sample)})`:""}</p></div>
+    <div class="head-act">${c.status==="sent"?`<button class="btn dark" type="button" data-stage="done">${esc(L.markDone)}</button>`:""}${c.status==="done"?`<button class="btn line" type="button" data-stage="sent">${esc(L.reopen)}</button>`:""}${c.status==="sent"||c.status==="done"?`<a class="btn line" href="#report/${c.id}">${esc(L.openReport)}</a>`:""}</div></div>
+    <ol class="stepper" aria-label="${esc(L.status[c.status])}">${L.steps.map((t,i)=>`<li class="${i<stepI?"past":i===stepI?"now":""}" ${i===stepI?'aria-current="step"':""}><i></i><span>${esc(t)}</span></li>`).join("")}</ol>
+    <p class="nextline">${esc(L.next[c.status])}</p></div>
   <div class="kpis"><div class="kpi"><b>${fmt(Math.round(bal*10)/10)}</b><span>${esc(L.balance)}, ${esc(L.of10)}</span></div>
     <div class="kpi"><b style="color:${PHEX[sorted[0]]}">${esc(pname(sorted[0]))}</b><span>${esc(L.strong)}, ${fmt(sc[sorted[0]])}</span></div>
     <div class="kpi"><b style="color:${PHEX[sorted[3]]}">${esc(pname(sorted[3]))}</b><span>${esc(L.weak)}, ${fmt(sc[sorted[3]])}</span></div>
@@ -1371,6 +1493,10 @@ function clientHTML(c){
     </div></div>`;
 }
 function bindStudio(){
+  $$("#studio-main [data-back]").forEach(b=>b.addEventListener("click",()=>{mode="list";$(".studio").dataset.mode="list";scrollTo({top:0,behavior:"instant"})}));
+  $$("#studio-main [data-id]").forEach(b=>b.addEventListener("click",()=>openClient(b.dataset.id)));
+  $$("#studio-main [data-go]").forEach(b=>b.addEventListener("click",()=>{stageF=b.dataset.go;mode="list";renderStudio();$("#side").scrollIntoView({behavior:"instant"})}));
+  $$("#studio-main [data-stage]").forEach(b=>b.addEventListener("click",()=>{const c=CLIENTS.find(x=>x.id===sel);c.status=b.dataset.stage;persist();renderStudio()}));
   const ed=$("#editor");if(!ed)return;const c=CLIENTS.find(x=>x.id===ed.dataset.id);
   const read=()=>{const o={};$$("textarea",ed).forEach(x=>o[x.dataset.k]=x.value);return o};
   $$("[data-do]",ed).forEach(b=>b.addEventListener("click",()=>{
@@ -1400,7 +1526,7 @@ function route(){
   if(h==="#assessment")v="assess";else if(h.startsWith("#studio"))v="studio";else if(h.startsWith("#report/"))v="report";
   const prev=document.body.dataset.active;document.body.dataset.active=v;
   if(v==="assess"){if(A.step===12&&prev!=="assess"){A.step=0;saveA()}renderAssess();if(prev!=="assess")scrollTo({top:0,behavior:"instant"})}
-  if(v==="studio"){const id=h.split("/")[1];sel=id||"overview";renderStudio();if(prev!=="studio")scrollTo({top:0,behavior:"instant"})}
+  if(v==="studio"){const id=h.split("/")[1];sel=id||"overview";mode=id?"detail":"list";renderStudio();if(prev!=="studio")scrollTo({top:0,behavior:"instant"})}
   if(v==="report"){renderReport(h.split("/")[1]);scrollTo({top:0,behavior:"instant"})}
   if(v==="site"&&prev&&prev!=="site"){document.body.classList.remove("intro-on");document.body.classList.add("ready");$("#intro").classList.add("done");if(!h||h==="#")scrollTo({top:0,behavior:"instant"})}
 }
