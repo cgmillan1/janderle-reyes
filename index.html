@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janderle Reyes | Inner & Outer Balance | Utah</title>
+<meta name="description" content="Janderle Reyes, Inner & Outer Balance. Why the spiritual, intellectual, physical and social pillars matter, backed by research, and a personal balance assessment.">
+<meta property="og:title" content="Janderle Reyes | Inner & Outer Balance">
+<meta property="og:description" content="Your refuge from the world. Clean jojoba oil and the best resources for balance in Utah.">
+<meta property="og:image" content="img/janderle.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marble:#ECEAE5;
+  --vein:#CFCBC2;
+  --gold:#C9A24B;
+  --gold-deep:#8E6E25;
+  --pine:#1E3A2F;
+  --ink:#1A1A1A;
+  --display:"Marcellus",Georgia,serif;
+  --body:"Karla",system-ui,sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --step--1:clamp(.84rem,.8rem + .2vw,.92rem);
+  --step-0:clamp(1rem,.96rem + .2vw,1.1rem);
+  --step-1:clamp(1.25rem,1.15rem + .5vw,1.5rem);
+  --step-2:clamp(1.6rem,1.35rem + 1.1vw,2.2rem);
+  --step-3:clamp(2.1rem,1.6rem + 2.4vw,3.6rem);
+  --step-4:clamp(2.8rem,1.8rem + 5vw,6.2rem);
+  --gutter:clamp(1.25rem,4vw,4rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:var(--step-0);line-height:1.6;color:var(--ink);background:var(--marble)}
+body.intro-on{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:.01em}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{padding-inline:var(--gutter);max-width:1320px;margin-inline:auto}
+
+/* ---------- header ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem var(--gutter);color:#fff;transition:background-color .3s ease,padding .3s var(--ease-out)}
+.top.solid{background:rgba(0,0,0,.9);backdrop-filter:blur(8px);padding-block:.55rem}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand .b-crown{height:24px;width:auto}
+.brand .b-name{height:13px;width:auto}
+body.intro-on .top .brand{opacity:0}
+.top nav{display:flex;gap:1.6rem;align-items:center}
+.links{display:flex;gap:1.6rem}
+.links a{text-decoration:none;font-size:var(--step--1);opacity:.85;position:relative;padding-block:.2rem;transition:opacity .2s ease,color .2s ease}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease-out)}
+@media (hover:hover){.links a:hover{opacity:1;color:var(--gold)}.links a:hover::after{transform:scaleX(1);transform-origin:left}}
+.lang{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid rgba(201,162,75,.6);border-radius:999px;overflow:hidden;isolation:isolate}
+.lang::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--gold);border-radius:999px;z-index:-1;transition:transform .3s var(--ease-out)}
+.lang[data-active="es"]::before{transform:translateX(100%)}
+.lang button{all:unset;cursor:pointer;padding:.25rem .7rem;font-size:.8rem;letter-spacing:.05em;text-align:center;transition:color .3s ease}
+.lang button[aria-pressed="true"]{color:#000}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.menu-btn{all:unset;display:none;cursor:pointer;padding:.4rem;color:#fff}
+.menu-btn svg path{transition:transform .3s var(--ease-out),opacity .2s ease;transform-origin:center}
+.menu-btn[aria-expanded="true"] .l1{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .l2{opacity:0}
+.menu-btn[aria-expanded="true"] .l3{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:860px){
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#000;padding:.4rem var(--gutter) 1.2rem;
+    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .4s var(--ease-drawer),visibility 0s .4s}
+  .links.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .4s var(--ease-drawer),visibility 0s}
+  .links a{padding:.8rem 0;border-bottom:1px solid #222}
+  .links a::after{display:none}
+  .menu-btn{display:block}
+  .top nav{gap:.8rem}
+  .brand .b-name{height:11px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;background:#000;color:#fff;overflow:hidden}
+.hero figure{margin:0;position:relative;overflow:hidden}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.12);transition:transform 2.4s var(--ease-out),opacity 1.2s ease;opacity:0}
+.ready .hero figure img{transform:scale(1);opacity:1}
+.hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#000)}
+.hero .copy{display:flex;flex-direction:column;justify-content:center;padding:7rem var(--gutter) 4rem 1rem}
+.hero h1{font-size:var(--step-4)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease-out)}
+.hero h1 .line:nth-child(2) span{transition-delay:.1s;color:var(--gold)}
+.hero h1 .line:nth-child(3) span{transition-delay:.2s}
+.ready .hero h1 .line span{transform:none}
+.hero .after{opacity:0;transform:translateY(12px);transition:opacity .8s ease .45s,transform .8s var(--ease-out) .45s}
+.ready .hero .after{opacity:1;transform:none}
+.hero .lede{margin-top:1.8rem;color:#cfcfcf;font-size:var(--step-1);line-height:1.5;max-width:30ch;font-family:var(--display)}
+.hero .mission{margin-top:1.2rem;color:#9a9a9a;font-size:var(--step--1);max-width:46ch}
+.scroll-cue{position:absolute;left:50%;bottom:1.4rem;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);transform-origin:top;opacity:0;transition:opacity .6s ease 1.2s}
+.ready .scroll-cue{opacity:.8;animation:cue 2.4s var(--ease-in-out) 1.6s infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;font-size:var(--step--1);text-decoration:none;border:1px solid var(--gold);cursor:pointer;font-family:var(--body);
+  transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:var(--gold);color:#000}
+.btn.ghost{background:transparent;color:inherit}
+@media (hover:hover){.btn.solid:hover{background:#dcb85f}.btn.ghost:hover{background:var(--gold);color:#000}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;grid-template-rows:62svh auto}
+  .hero figure::after{background:linear-gradient(180deg,transparent 50%,#000)}
+  .hero .copy{padding:0 var(--gutter) 4.5rem;margin-top:-5rem;position:relative}
+}
+
+/* ---------- reveal on scroll (images only, once) ---------- */
+.reveal{clip-path:inset(12% 0 0 0);opacity:0;transform:translateY(24px);transition:clip-path 1.1s var(--ease-out),opacity .9s ease,transform 1.1s var(--ease-out)}
+.reveal.in{clip-path:inset(0 0 0 0);opacity:1;transform:none}
+
+/* ---------- product ---------- */
+.oil{background:#000;color:#fff;padding:clamp(4rem,9vw,8rem) 0}
+.oil .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.bottle{position:relative}
+.bottle .main{border-radius:2px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.bottle .inset{position:absolute;width:44%;right:-8%;bottom:-10%;border:6px solid #000;aspect-ratio:3/4;object-fit:cover;transition-delay:.15s}
+.price-row{display:flex;align-items:baseline;gap:1rem;margin:1.2rem 0 1.6rem}
+.price{font-family:var(--display);font-size:var(--step-3);color:var(--gold)}
+.tag{font-size:.8rem;border:1px solid var(--gold);color:var(--gold);padding:.15rem .6rem;border-radius:999px}
+.oil h2{font-size:var(--step-3)}
+.oil .sub{color:#aaa;font-size:var(--step-1);font-family:var(--display);margin-top:.5rem}
+.uses{list-style:none;padding:0;margin:0 0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 2rem}
+.uses li{padding:.65rem 0;border-bottom:1px solid #262626;color:#ddd;font-size:var(--step--1)}
+.review{margin:2.5rem 0 0;padding:0 0 0 1.4rem;border-left:2px solid var(--gold)}
+.review p{font-family:var(--display);font-size:var(--step-1);line-height:1.4;color:#eee}
+.review cite{font-style:normal;font-size:var(--step--1);color:#999}
+@media (max-width:860px){.oil .wrap{grid-template-columns:1fr}.bottle{max-width:420px;margin-bottom:3rem}.bottle .inset{right:-4%}.uses{grid-template-columns:1fr}}
+
+/* ---------- instagram ---------- */
+.feed{background:#000;color:#fff;padding:0 0 clamp(4rem,8vw,7rem)}
+.feed-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.feed h2{font-size:var(--step-2)}
+.feed-head a{color:var(--gold);text-decoration:none;font-size:var(--step--1)}
+.feed-head a:hover{text-decoration:underline}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.4rem,1vw,.9rem)}
+.strip a{display:block;overflow:hidden;border-radius:2px;aspect-ratio:3/4;background:#111}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out),filter .4s ease}
+@media (hover:hover){.strip a:hover img{transform:scale(1.04);filter:brightness(1.08)}}
+.strip a:nth-child(2){transition-delay:.06s}.strip a:nth-child(3){transition-delay:.12s}.strip a:nth-child(4){transition-delay:.18s}.strip a:nth-child(5){transition-delay:.24s}
+@media (max-width:760px){.strip{grid-template-columns:repeat(5,62%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}.strip a{scroll-snap-align:start}}
+
+/* ---------- registry ---------- */
+.registry{position:relative;color:#fff;background:#000;padding:clamp(5rem,11vw,10rem) 0;overflow:hidden}
+.registry>img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;filter:grayscale(.3) brightness(.45);will-change:transform}
+.registry .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end}
+.registry h2{font-size:var(--step-3)}
+.registry p{color:#ddd}
+@media (max-width:860px){.registry .wrap{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer{background:#000;color:#aaa;padding:4rem 0 2rem;font-size:var(--step--1)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
+footer .f-logo{width:200px;margin-bottom:1rem}
+footer h3{font-family:var(--body);font-size:var(--step--1);color:#fff;font-weight:700;margin-bottom:.8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+footer a{text-decoration:none;transition:color .2s ease}
+footer a:hover{color:var(--gold)}
+.legal{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #222;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* language switch crossfade */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .reveal{clip-path:none;opacity:1;transform:none}
+}
+
+/* ---------- intro: the four pillars build a temple, then we walk through it ---------- */
+body.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.intro.leaving{pointer-events:none}
+.intro .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#17140c 0%,#000 62%);transition:opacity .7s ease .35s}
+.temple{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(760px,94vw);transform-origin:50% 57.5%;will-change:transform}
+.temple svg{display:block;width:100%;height:auto;overflow:visible}
+.t-floor{stroke:url(#tgold);stroke-width:1.5;stroke-dasharray:520;stroke-dashoffset:520;animation:tDraw .7s var(--ease-out) .1s forwards}
+@keyframes tDraw{to{stroke-dashoffset:0}}
+.t-col{transform:translateY(200px);animation:tRise .7s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes tRise{to{transform:none}}
+.t-glow{opacity:0;animation:tGlow .9s ease forwards}
+@keyframes tGlow{60%{opacity:.55}to{opacity:.28}}
+.t-tick{stroke:#8C7642;stroke-width:1;opacity:0;animation:tLbl .5s var(--ease-out) forwards}
+.t-lbl{font-family:var(--display);font-size:9.6px;letter-spacing:.15em;fill:#CDBB8C;opacity:0;transform:translateY(6px);transform-box:fill-box;animation:tLbl .5s var(--ease-out) forwards}
+@keyframes tLbl{to{opacity:1;transform:none}}
+.t-lintel{opacity:0;transform:translateY(-46px);animation:tDrop .5s cubic-bezier(.3,1.35,.5,1) 1.05s forwards}
+@keyframes tDrop{to{opacity:1;transform:none}}
+.t-door{opacity:0;animation:tDoor .6s ease 1.4s forwards}
+@keyframes tDoor{to{opacity:1}}
+/* beams: draw up from each capital, then fade */
+.t-beam{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);opacity:0;animation:tBeam .75s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes tBeam{0%{opacity:0;stroke-dashoffset:var(--len)}15%{opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.t-spark{offset-distance:0%;offset-rotate:0deg;opacity:0;animation:tSpark .5s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes tSpark{0%{offset-distance:0%;opacity:0}20%{opacity:1}100%{offset-distance:100%;opacity:0}}
+/* crown pieces: fly up from their pillar, small and dim, and click into place */
+.t-piece{transform-box:view-box;transform-origin:300px 89px;transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0;animation:tPiece .7s cubic-bezier(.25,1.25,.4,1) forwards}
+@keyframes tPiece{0%{opacity:0;filter:brightness(2.2)}25%{opacity:1}100%{opacity:1;transform:none;filter:brightness(1)}}
+.t-halo{opacity:0;animation:tHalo 1.2s ease 2.25s forwards}
+@keyframes tHalo{40%{opacity:1}100%{opacity:.55}}
+.t-shine{opacity:0;animation:tShine .8s var(--ease-in-out) 2.45s forwards}
+@keyframes tShine{0%{opacity:0;transform:translateX(0)}25%{opacity:1}100%{opacity:0;transform:translateX(192px)}}
+.t-word{font-family:var(--display);font-size:13px;letter-spacing:.32em;fill:#8f8a7e;opacity:0;animation:tLbl .6s var(--ease-out) 2.3s forwards}
+/* exit: the temple settles into the dark while the crown is lifted away */
+.t-stage{transition:opacity .7s ease,transform .9s var(--ease-in-out);transform-origin:300px 331px}
+.temple.fin .t-stage{opacity:0;transform:translateY(18px) scale(.97)}
+.temple.fin .t-piece,.temple.fin .t-halo,.temple.fin .t-shine,.temple.fin .t-beam,.temple.fin .t-spark{animation:none;opacity:0;transition:opacity .15s ease}
+.crown-fly{position:fixed;z-index:102;pointer-events:none;will-change:transform}
+.top .brand img{transition:opacity .45s ease,transform .6s var(--ease-out)}
+body.intro-on .top .brand{opacity:1}
+body.intro-on .top .brand img{opacity:0}
+body.intro-on .top .brand .b-name{transform:translateX(-8px)}
+.top .brand .b-name{transition-delay:.12s}
+.intro .skip{all:unset;position:absolute;right:var(--gutter);bottom:1.5rem;cursor:pointer;color:#777;font-size:.85rem;padding:.4rem .2rem}
+.intro .skip:hover{color:var(--gold)}
+.intro .skip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.intro.leaving .veil{opacity:0}
+.intro.leaving .skip{opacity:0;transition:opacity .2s ease}
+.intro.done{display:none}
+@media (max-width:600px){.temple{width:145vw}}
+
+/* ---------- pillar colors (validated: CVD + normal-vision pass on white) ---------- */
+:root{--sp:#B8862B;--in:#3F6FB0;--ph:#2F8A63;--so:#8E4FA8}
+
+/* ---------- views ---------- */
+[data-view]{display:none}
+body[data-active="site"] [data-view="site"],
+body[data-active="assess"] [data-view="assess"],
+body[data-active="studio"] [data-view="studio"],
+body[data-active="report"] [data-view="report"]{display:block}
+body:not([data-active="site"]) .top,body:not([data-active="site"]) .intro{display:none}
+
+/* ---------- why balance ---------- */
+.why{background:var(--marble);padding:clamp(5rem,10vw,9rem) 0 clamp(3rem,6vw,5rem)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:end}
+.verse{font-family:var(--display);font-size:var(--step-3);line-height:1.15;margin:0;max-width:20ch}
+.verse-ref{display:block;margin-top:1.2rem;font-family:var(--body);font-size:var(--step--1);color:#6b6b6b}
+.why .body p{color:#3d3d3d}
+.why .body strong{font-weight:500;color:var(--ink)}
+.map{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.map li{display:flex;gap:.6rem;align-items:baseline;font-size:var(--step--1);color:#444}
+.map i{width:.7rem;height:.7rem;border-radius:50%;flex:none;transform:translateY(1px)}
+@media (max-width:860px){.why .wrap{grid-template-columns:1fr}}
+
+/* ---------- pillars deep dive ---------- */
+.deep{background:var(--marble);padding:0 0 clamp(4rem,8vw,7rem)}
+.deep .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,5vw,5rem)}
+.wheel-col{position:relative}
+.wheel-sticky{position:sticky;top:6rem}
+.wheel-note{font-size:var(--step--1);color:#666;margin-top:1rem;max-width:30ch}
+.pillar{padding:clamp(3rem,6vw,5rem) 0;border-top:1px solid var(--vein)}
+.pillar:first-child{border-top:0;padding-top:0}
+.pillar .kicker{display:flex;align-items:center;gap:.6rem;font-size:var(--step--1);color:#555;margin-bottom:.8rem}
+.pillar .kicker i{width:.8rem;height:.8rem;border-radius:50%}
+.pillar h3{font-size:var(--step-3);margin-bottom:1rem}
+.pillar .lead{font-size:var(--step-1);font-family:var(--display);line-height:1.4;color:#2a2a2a;max-width:40ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--vein);border:1px solid var(--vein);margin:2rem 0;border-radius:3px;overflow:hidden}
+.fact{background:#fff;padding:1.3rem 1.2rem 1.1rem;display:flex;flex-direction:column}
+.fact b{font-family:var(--display);font-weight:400;font-size:var(--step-2);line-height:1;color:var(--c)}
+.fact p{font-size:var(--step--1);color:#333;margin:.7rem 0 .8rem;flex:1}
+.fact a{font-size:.78rem;color:#777;text-decoration:none;border-top:1px solid var(--marble);padding-top:.6rem}
+.fact a:hover{color:var(--ink);text-decoration:underline}
+.practice{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.practice h4{font-family:var(--body);font-weight:700;font-size:var(--step--1);margin:0 0 .4rem;color:var(--c)}
+.practice p,.practice ul{font-size:var(--step--1);color:#333;margin:0}
+.practice ul{padding-left:1.1rem}
+.explore{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.explore a{font-size:.85rem;text-decoration:none;border:1px solid var(--vein);border-radius:999px;padding:.35rem .9rem;background:#fff;transition:border-color .2s ease,color .2s ease}
+.explore a:hover{border-color:var(--c);color:var(--c)}
+@media (max-width:860px){
+  .deep .wrap{grid-template-columns:1fr}
+  .wheel-sticky{position:static}
+  .facts{grid-template-columns:1fr}.practice{grid-template-columns:1fr}
+}
+
+/* ---------- connections ---------- */
+.links-sec{background:#fff;padding:clamp(4rem,8vw,7rem) 0}
+.links-sec h2{font-size:var(--step-3);max-width:18ch;margin-bottom:2.4rem}
+.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,2.4rem)}
+.chain article{border-top:2px solid var(--ink);padding-top:1.2rem}
+.chain .dots{display:flex;gap:.3rem;margin-bottom:.8rem}
+.chain .dots i{width:.7rem;height:.7rem;border-radius:50%}
+.chain h3{font-size:var(--step-1);margin-bottom:.6rem}
+.chain p{font-size:var(--step--1);color:#444}
+.chain a{font-size:.78rem;color:#777}
+@media (max-width:860px){.chain{grid-template-columns:1fr}}
+
+/* ---------- assessment CTA ---------- */
+.cta-band{background:#000;color:#fff;padding:clamp(4rem,9vw,8rem) 0;overflow:hidden}
+.cta-band .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.cta-band h2{font-size:var(--step-3)}
+.cta-band p{color:#bdbdbd}
+.cta-band .meta{color:var(--gold);font-size:var(--step--1);margin:1rem 0 0}
+.cta-band svg{width:100%;max-width:380px;margin-inline:auto;display:block}
+@media (max-width:860px){.cta-band .wrap{grid-template-columns:1fr}.cta-band svg{max-width:260px}}
+
+/* ritual (product, now secondary) */
+.oil .eyebrow-c{color:var(--ph);font-size:var(--step--1);margin:0 0 .6rem}
+
+/* ---------- shared app chrome (assessment, studio, report) ---------- */
+.app-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--gutter);border-bottom:1px solid var(--vein);background:#fff;position:sticky;top:0;z-index:5}
+.app-bar .brand .b-crown{height:22px}.app-bar .brand .b-name{height:12px;filter:brightness(.55) saturate(1.2)}
+.app-bar .right{display:flex;gap:.8rem;align-items:center}
+.app-bar a.back{font-size:var(--step--1);color:#555;text-decoration:none}
+.app-bar a.back:hover{color:var(--ink)}
+.app-bar .lang{border-color:var(--vein)}
+.app-bar .lang button{color:#333}
+.app-bar .lang button[aria-pressed="true"]{color:#000}
+.demo-pill{font-size:.75rem;background:#FFF4D6;color:#6B4E00;border:1px solid #F0D58A;border-radius:999px;padding:.2rem .7rem}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.line{background:#fff;border-color:var(--vein);color:var(--ink)}
+@media (hover:hover){.btn.dark:hover{background:#333}.btn.line:hover{border-color:var(--ink);background:#fff;color:var(--ink)}}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- assessment ---------- */
+[data-view="assess"]{background:var(--marble);min-height:100vh}
+.qwrap{max-width:760px;margin:0 auto;padding:clamp(2rem,5vw,4rem) var(--gutter) 6rem}
+.progress{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:2.4rem}
+.progress i{height:4px;border-radius:2px;background:var(--vein);transition:background-color .3s ease}
+.progress i.done{background:var(--ink)}
+.progress i.now{background:var(--gold)}
+.qstep{animation:itemIn .45s var(--ease-out)}
+.qnum{font-size:var(--step--1);color:#6b6b6b;margin:0 0 .8rem;display:flex;gap:.6rem;align-items:center}
+.qnum i{width:.7rem;height:.7rem;border-radius:50%}
+.qstep h2{font-size:var(--step-2);line-height:1.2;margin-bottom:1rem}
+.qstep .help{color:#4a4a4a;max-width:60ch}
+.tags-hint{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 1.4rem}
+.tags-hint span{font-size:.8rem;background:#fff;border:1px solid var(--vein);border-radius:999px;padding:.2rem .7rem;color:#555}
+textarea.free{width:100%;min-height:300px;font:inherit;font-size:var(--step-0);line-height:1.7;padding:1.2rem 1.3rem;border:1px solid var(--vein);border-radius:4px;background:#fff;resize:vertical;color:var(--ink)}
+textarea.free:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+textarea.short{min-height:150px}
+.free-meta{display:flex;justify-content:space-between;font-size:.82rem;color:#777;margin-top:.5rem}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:.4rem;margin:2rem 0 .6rem}
+.scale label{position:relative}
+.scale input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.scale span{display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--vein);border-radius:6px;background:#fff;font-family:var(--display);font-size:var(--step-1);transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.scale input:checked+span{background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#fff}
+.scale input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.scale label:active span{transform:scale(.95)}
+@media (hover:hover){.scale label:hover span{border-color:var(--c,var(--ink))}}
+.anchors{display:flex;justify-content:space-between;font-size:.82rem;color:#666}
+.focus-pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0}
+.focus-pick label{position:relative}
+.focus-pick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.focus-pick span{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--vein);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.9rem;transition:background-color .2s ease,color .2s ease}
+.focus-pick span i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}
+.focus-pick input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.focus-pick input:checked+span i{background:#fff}
+.focus-pick input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:2.4rem}
+.qnav .hint{font-size:.82rem;color:#777}
+.fields{display:grid;gap:1.1rem;margin-top:1.6rem}
+.fields label{display:grid;gap:.35rem;font-size:var(--step--1);color:#444}
+.fields input[type=text],.fields input[type=email],.fields input[type=tel]{font:inherit;padding:.75rem .9rem;border:1px solid var(--vein);border-radius:4px;background:#fff;color:var(--ink)}
+.fields input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.fields .check{display:flex;gap:.6rem;align-items:flex-start;color:#444}
+.fields .check input{accent-color:var(--ink);width:18px;height:18px;margin-top:.15rem}
+.err{color:#A3261B;font-size:.85rem;min-height:1.2em;margin:.4rem 0 0}
+.intro-card{background:#fff;border-radius:6px;padding:clamp(1.6rem,4vw,3rem);border:1px solid var(--vein)}
+.intro-card h1{font-size:var(--step-3);margin-bottom:1rem}
+.intro-card ul{padding-left:1.1rem;color:#444}
+.done-card{text-align:left}
+.done-card .mini{max-width:280px;margin:1.4rem 0}
+
+/* ---------- studio ---------- */
+[data-view="studio"]{background:#F6F5F2;min-height:100vh}
+.studio{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{border-right:1px solid var(--vein);background:#fff;padding:1.2rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.side h2{font-family:var(--body);font-size:.85rem;font-weight:700;color:#555;margin:.6rem .5rem .4rem}
+.side button.item{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px 1fr auto;gap:.7rem;align-items:center;padding:.6rem .5rem;border-radius:6px;transition:background-color .15s ease}
+.side button.item:hover{background:#F2F0EB}
+.side button.item[aria-current="true"]{background:#EDEAE3}
+.side button.item:focus-visible{outline:2px solid var(--gold)}
+.side .nm{font-size:.92rem;font-weight:500;line-height:1.2}
+.side .dt{font-size:.75rem;color:#777}
+.status{font-size:.7rem;border-radius:999px;padding:.12rem .55rem;white-space:nowrap;border:1px solid}
+.status.new{background:#EEF3FB;color:#24508F;border-color:#C8D8F0}
+.status.draft{background:#FFF4D6;color:#6B4E00;border-color:#F0D58A}
+.status.sent{background:#E7F4EC;color:#1E6B45;border-color:#BFE1CC}
+.side .ov{all:unset;cursor:pointer;padding:.6rem .5rem;border-radius:6px;font-size:.92rem;font-weight:500}
+.side .ov[aria-current="true"],.side .ov:hover{background:#EDEAE3}
+.side .ov:focus-visible{outline:2px solid var(--gold)}
+.main{padding:clamp(1.2rem,3vw,2.4rem);display:grid;gap:1.2rem;align-content:start}
+.card{background:#fff;border:1px solid var(--vein);border-radius:8px;padding:clamp(1.1rem,2.4vw,1.8rem)}
+.card h3{font-family:var(--body);font-weight:700;font-size:.95rem;margin:0 0 1rem}
+.card h3 small{font-weight:400;color:#777;margin-left:.4rem}
+.client-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.client-head h2{font-size:var(--step-2)}
+.client-head .sub{color:#666;font-size:var(--step--1);margin:.3rem 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--vein);border-radius:6px;overflow:hidden;border:1px solid var(--vein)}
+.kpi{background:#fff;padding:1rem 1.1rem}
+.kpi b{display:block;font-family:var(--display);font-weight:400;font-size:var(--step-2);line-height:1.1}
+.kpi span{font-size:.8rem;color:#666}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.radar{width:100%;max-width:420px;display:block;margin:0 auto}
+.radar .ring{fill:none;stroke:#E4E1DA}
+.radar .spoke{stroke:#E4E1DA}
+.radar .lbl{font-family:var(--body);font-size:12px;fill:#333}
+.radar .lbl b{font-weight:700}
+.radar .avg{fill:none;stroke:#9A968E;stroke-width:2;stroke-dasharray:4 4}
+.radar .me{fill:rgba(26,26,26,.06);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.radar circle.pt{stroke:#fff;stroke-width:2}
+.radar .hit{fill:transparent;cursor:pointer}
+.legend{display:flex;gap:1.2rem;justify-content:center;font-size:.8rem;color:#555;margin-top:.6rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend .sw{width:18px;height:0;border-top:2px solid var(--ink)}
+.legend .sw.d{border-top:2px dashed #9A968E}
+.bars{display:grid;gap:.9rem}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) 140px 26px;gap:.8rem;align-items:center;font-size:.85rem}
+.bar-row .q{color:#333;line-height:1.3}
+.bar-track{height:10px;background:#EFEDE8;border-radius:5px;position:relative}
+.bar-fill{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--c);transition:width .6s var(--ease-out)}
+.bar-row b{font-family:var(--display);font-weight:400;font-size:1rem;text-align:right}
+.bar-group{font-size:.75rem;color:#777;margin:.4rem 0 -.3rem;display:flex;gap:.4rem;align-items:center}
+.bar-group i{width:.55rem;height:.55rem;border-radius:50%}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:.78rem;padding:.4rem .6rem;border-radius:4px;z-index:50;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;max-width:240px}
+.tip.on{opacity:1;transform:none}
+.themes{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.theme{font-size:.8rem;border-radius:999px;padding:.25rem .75rem;background:#F2F0EB;border:1px solid #E4E1DA}
+.theme b{font-weight:700;margin-left:.3rem}
+.theme-group{margin-bottom:.9rem}
+.theme-group h4{font-family:var(--body);font-size:.78rem;color:#777;font-weight:500;margin:0 0 .35rem}
+.theme-group div{display:flex;flex-wrap:wrap;gap:.35rem}
+.theme-group span{font-size:.8rem;background:#FFF8E6;border:1px solid #F0E2B6;border-radius:4px;padding:.1rem .5rem}
+.raw{font-size:.92rem;line-height:1.7;color:#333;white-space:pre-wrap;background:#FBFAF7;border:1px solid #EFEDE8;border-radius:6px;padding:1rem 1.1rem;max-height:340px;overflow:auto}
+.raw mark{background:#FCEBB8;border-radius:2px;padding:0 1px;color:inherit}
+.editor{display:grid;gap:1rem}
+.editor label{display:grid;gap:.4rem;font-size:.85rem;font-weight:500}
+.editor label span.lab{display:flex;align-items:center;gap:.4rem}
+.editor label span.lab i{width:.6rem;height:.6rem;border-radius:50%}
+.editor textarea{font:inherit;font-size:.92rem;line-height:1.6;padding:.8rem .9rem;border:1px solid var(--vein);border-radius:6px;min-height:110px;resize:vertical;color:var(--ink)}
+.editor textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.editor .actions{margin-top:.4rem}
+.saved{font-size:.82rem;color:#1E6B45;min-height:1.2em}
+.empty{color:#666;font-size:.95rem}
+.ovbars .bar-row{grid-template-columns:120px minmax(0,1fr) 34px}
+@media (max-width:980px){.studio{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--vein);max-height:280px;overflow:auto}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+
+/* ---------- client report ---------- */
+[data-view="report"]{background:var(--marble);min-height:100vh}
+.report{max-width:820px;margin:0 auto;padding:clamp(2rem,5vw,4rem) var(--gutter) 5rem}
+.report .r-head{background:#000;color:#fff;border-radius:8px 8px 0 0;padding:clamp(1.6rem,4vw,2.6rem);display:grid;justify-items:start;gap:1rem}
+.report .r-head img{width:200px}
+.report .r-head h1{font-size:var(--step-3)}
+.report .r-body{background:#fff;border-radius:0 0 8px 8px;padding:clamp(1.6rem,4vw,2.6rem);border:1px solid var(--vein);border-top:0}
+.report .r-sum{font-family:var(--display);font-size:var(--step-1);line-height:1.5;white-space:pre-wrap}
+.report .r-pillar{border-top:1px solid var(--marble);padding:1.2rem 0}
+.report .r-pillar h3{font-size:var(--step-1);display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.report .r-pillar h3 i{width:.7rem;height:.7rem;border-radius:50%}
+.report .r-pillar h3 small{font-family:var(--body);font-size:.85rem;color:#666;margin-left:auto}
+.report .r-pillar p{white-space:pre-wrap;color:#333;margin:0}
+.disclaimer{font-size:.8rem;color:#777;margin-top:1.6rem}
+@media print{.app-bar{display:none}.report{padding:0}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.radar{overflow:visible}
+.cta-band .radar .ring,.cta-band .radar .spoke{stroke:#3a3a3a}
+.cta-band .radar .lbl{fill:#aaa}
+.cta-band .radar .me{fill:rgba(201,162,75,.12);stroke:var(--gold)}
+.cta-band .radar circle.pt{stroke:#000}
+.app-bar .brand .b-crown{filter:brightness(.72) saturate(1.3)}
+@media (max-width:600px){.app-bar .brand .b-name{display:none}.demo-pill{display:none}.bar-row{grid-template-columns:minmax(0,1fr) 80px 22px}}
+
+/* ---------- product on a light ground: the photos are shot on white ---------- */
+.oil{background:#fff;color:var(--ink);padding:clamp(4.5rem,9vw,8rem) 0}
+.oil .sub{color:#555}
+.oil .price{color:var(--gold-deep)}
+.oil .tag{color:var(--gold-deep);border-color:var(--gold-deep)}
+.oil .uses li{color:#333;border-bottom-color:#ECEAE5}
+.oil .review p{color:#222}
+.oil .review cite{color:#777}
+.oil .btn.ghost{color:var(--ink)}
+.oil .bottle .inset{border-color:#fff;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.oil .bottle .main{background:#f4f4f4}
+.cta-band{padding-bottom:clamp(4rem,8vw,7rem)}
+.feed{background:#fff;color:var(--ink);padding-top:0}
+.feed .feed-head a{color:var(--gold-deep)}
+.strip a{background:#F1EFEA}
+
+/* ---------- one motion system for the whole page ---------- */
+/* text and blocks: rise in, staggered by --d */
+.rise{opacity:0;transform:translateY(22px);transition:opacity .8s ease calc(var(--d,0)*1ms),transform 1s var(--ease-out) calc(var(--d,0)*1ms)}
+.rise.in{opacity:1;transform:none}
+/* images: wait until loaded, then open like a curtain while settling from a slight zoom */
+.reveal{clip-path:inset(100% 0 0 0);transform:scale(1.08);opacity:1;transition:clip-path 1.2s var(--ease-in-out) calc(var(--d,0)*1ms),transform 1.6s var(--ease-out) calc(var(--d,0)*1ms)}
+.reveal.in{clip-path:inset(0 0 0 0);transform:none}
+.bottle .inset.reveal{transform:scale(1.08) translateY(30px)}
+.bottle .inset.reveal.in{transform:none}
+/* headings: a soft wipe so big type arrives as a line, not a blink */
+.wipe{clip-path:inset(0 0 100% 0);transform:translateY(.25em);transition:clip-path 1s var(--ease-out) calc(var(--d,0)*1ms),transform 1s var(--ease-out) calc(var(--d,0)*1ms)}
+.wipe.in{clip-path:inset(-10% -5% -20% -5%);transform:none}
+
+/* radar draws itself: shape grows from the center, then the points land */
+.radar.pre .me,.radar.pre .avg{transform:scale(0);opacity:0}
+.radar .me,.radar .avg{transform-origin:50% 50%;transform-box:view-box;transition:transform 1.1s var(--ease-out),opacity .6s ease}
+.radar.pre circle.pt{transform:scale(0)}
+.radar circle.pt{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.radar circle.pt{transition-delay:.65s}
+.radar.pre .lbl{opacity:0}
+.radar .lbl{transition:opacity .6s ease .7s}
+
+/* fact cards: the number lands first, the text follows */
+.fact b{display:block}
+.fact.rise p,.fact.rise a{opacity:0;transition:opacity .7s ease calc(var(--d,0)*1ms + 250ms)}
+.fact.rise.in p,.fact.rise.in a{opacity:1}
+
+
+@media (prefers-reduced-motion:reduce){
+  .rise,.reveal,.wipe,.fact.rise p,.fact.rise a{opacity:1!important;transform:none!important;clip-path:none!important}
+  .altar.pre *,.radar.pre *{opacity:1!important;transform:none!important}
+}
+.cta-band h2{margin-bottom:1.2rem}
+
+/* ---------- the altar: golden temple in the mist ---------- */
+.altar{position:relative;aspect-ratio:34/36;max-width:380px;border-radius:18px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 80% at 50% 105%,#2a2112 0%,#120e07 45%,#050403 100%);box-shadow:0 30px 60px -30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(201,162,75,.18)}
+.altar-svg{position:absolute;inset:6% 4% 2%;z-index:2}
+.altar-svg svg{width:100%;height:100%;display:block;overflow:visible}
+/* mist: soft layers that only drift, cheap to animate */
+.mist{position:absolute;z-index:1;border-radius:50%;filter:blur(26px);opacity:.8;pointer-events:none;will-change:transform}
+.mist.m1{width:120%;height:42%;left:-30%;bottom:6%;background:radial-gradient(closest-side,rgba(232,220,190,.34),transparent);animation:mistA 22s ease-in-out infinite alternate}
+.mist.m2{width:110%;height:36%;right:-35%;bottom:16%;background:radial-gradient(closest-side,rgba(214,196,150,.28),transparent);animation:mistB 28s ease-in-out infinite alternate}
+.mist.m3{width:90%;height:30%;left:5%;top:8%;background:radial-gradient(closest-side,rgba(243,221,152,.16),transparent);animation:mistA 34s ease-in-out infinite alternate-reverse}
+@keyframes mistA{from{transform:translate3d(-8%,0,0) scale(1)}to{transform:translate3d(14%,-4%,0) scale(1.12)}}
+@keyframes mistB{from{transform:translate3d(10%,2%,0) scale(1.05)}to{transform:translate3d(-16%,-3%,0) scale(.95)}}
+.fog{position:absolute;inset:auto 0 0 0;height:30%;z-index:3;pointer-events:none;background:linear-gradient(transparent,rgba(30,24,14,.0) 10%,rgba(235,222,190,.10) 60%,rgba(235,222,190,.16));filter:blur(6px)}
+/* motes of light rising slowly */
+.motes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.motes i{position:absolute;bottom:-4%;width:3px;height:3px;border-radius:50%;background:#f3dd98;box-shadow:0 0 8px 2px rgba(243,221,152,.6);opacity:0;animation:mote 9s linear infinite}
+.motes i:nth-child(1){left:8%;animation-delay:0s;animation-duration:11s}
+.motes i:nth-child(2){left:18%;animation-delay:3s}
+.motes i:nth-child(3){left:27%;animation-delay:6s;animation-duration:12s}
+.motes i:nth-child(4){left:36%;animation-delay:1.5s}
+.motes i:nth-child(5){left:45%;animation-delay:7.5s;animation-duration:10s}
+.motes i:nth-child(6){left:53%;animation-delay:4.5s}
+.motes i:nth-child(7){left:61%;animation-delay:2.2s;animation-duration:13s}
+.motes i:nth-child(8){left:69%;animation-delay:8.4s}
+.motes i:nth-child(9){left:76%;animation-delay:5.1s;animation-duration:11s}
+.motes i:nth-child(10){left:84%;animation-delay:.8s}
+.motes i:nth-child(11){left:91%;animation-delay:6.7s;animation-duration:12s}
+.motes i:nth-child(12){left:13%;animation-delay:9.6s;width:2px;height:2px}
+.motes i:nth-child(13){left:58%;animation-delay:10.4s;width:2px;height:2px}
+.motes i:nth-child(14){left:80%;animation-delay:3.8s;width:2px;height:2px}
+@keyframes mote{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.85}70%{opacity:.5}100%{transform:translate3d(18px,-380px,0);opacity:0}}
+
+/* columns: dim until active, lift and glow when chosen */
+.a-col{cursor:pointer;outline:none}
+.a-col .a-body{transition:transform .6s var(--ease-out),filter .5s ease;filter:brightness(.62) saturate(.85)}
+.a-col .a-glow{opacity:.12;transition:opacity .5s ease}
+.a-col .a-beam{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.4);transition:opacity .6s ease,transform .8s var(--ease-out)}
+.a-col .a-lbl{font-family:var(--display);font-size:10px;letter-spacing:.22em;fill:#3b2a0b;opacity:.85;paint-order:stroke;stroke:rgba(255,240,200,.35);stroke-width:.6px}
+
+.a-col:focus-visible .a-body{filter:brightness(.95);transform:translateY(-3px)}
+.a-col:focus-visible .a-hit{stroke:#f3dd98;stroke-width:1.5;stroke-dasharray:4 4}
+.altar[data-on="spiritual"] .a-col[data-p="spiritual"],.altar[data-on="intellectual"] .a-col[data-p="intellectual"],
+.altar[data-on="physical"] .a-col[data-p="physical"],.altar[data-on="social"] .a-col[data-p="social"]{--on:1}
+.a-col[data-p]{--on:0}
+.altar[data-on] .a-col .a-body{transform:translateY(calc(var(--on)*-6px));filter:brightness(calc(.62 + var(--on)*.5)) saturate(calc(.85 + var(--on)*.2))}
+.altar[data-on] .a-col .a-glow{opacity:calc(.12 + var(--on)*.7)}
+.altar[data-on] .a-col .a-beam{opacity:var(--on);transform:scaleY(calc(.4 + var(--on)*.6))}
+.a-lintel{filter:brightness(.7)}
+
+/* crown pieces: faint until their pillar is explored */
+.a-piece{opacity:.13;filter:grayscale(.6) brightness(.8);transform-box:fill-box;transition:opacity .9s ease,filter .9s ease,transform .9s cubic-bezier(.3,1.4,.5,1)}
+.a-piece.lit{opacity:1;filter:none;animation:pieceIn .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pieceIn{0%{opacity:.13;transform:translateY(10px);filter:brightness(2.2)}60%{filter:brightness(1.6)}100%{opacity:1;transform:none;filter:none}}
+.a-halo{opacity:0;transition:opacity 1.2s ease}
+.altar.complete .a-halo{opacity:1;animation:halo 3.5s ease-in-out infinite alternate}
+@keyframes halo{from{opacity:.6}to{opacity:1}}
+.altar.complete .a-lintel{filter:brightness(1);transition:filter 1s ease}
+
+/* first appearance */
+.altar.pre .altar-svg{opacity:0;transform:translateY(16px)}
+.altar-svg{transition:opacity 1s ease,transform 1.2s var(--ease-out)}
+
+.altar-prog{font-family:var(--display);font-size:var(--step-0);color:#4a4a4a;margin:1rem 0 .4rem}
+.altar-cta{margin:.2rem 0 .6rem;animation:itemIn .5s var(--ease-out)}
+.altar-cta[hidden]{display:none}
+
+/* pillar sections follow the gold branding */
+.pillar .kicker i,.map i{background:var(--gold)}
+.chain .pair{font-family:var(--display);font-size:.85rem;color:var(--gold-deep);margin:0 0 .6rem;letter-spacing:.04em}
+
+@media (max-width:860px){.altar{max-width:320px;margin:0 auto}.altar-prog,.wheel-note{text-align:center;margin-inline:auto}.altar-cta{display:flex;width:max-content;margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.mist,.motes i,.altar.complete .a-halo{animation:none}.motes{display:none}}
+@media (hover:hover){.altar .a-col:hover .a-body{filter:brightness(1) saturate(1.05);transform:translateY(-6px)}.altar .a-col:hover .a-glow{opacity:.6}}
+
+/* ---------- marble columns: white stone when resting, gold when chosen ---------- */
+.a-col .a-body{filter:saturate(.18) brightness(1.18) contrast(.92);opacity:.78}
+.altar[data-on] .a-col .a-body{filter:saturate(calc(.18 + var(--on)*.9)) brightness(calc(1.18 - var(--on)*.1)) contrast(calc(.92 + var(--on)*.08));opacity:calc(.78 + var(--on)*.22)}
+@media (hover:hover){.altar .a-col:hover .a-body{filter:saturate(.6) brightness(1.12);opacity:1}}
+.a-col .a-lbl{fill:#4a4232;stroke:rgba(255,255,255,.3)}
+/* ---------- crown flourish when a pillar is chosen ---------- */
+.a-crown{transform-box:fill-box;transform-origin:50% 100%}
+.a-glint{transform:translateX(0);opacity:0}
+.a-ring{opacity:0;transform-box:fill-box;transform-origin:center}
+.altar.tap .a-crown{animation:bow 1.2s cubic-bezier(.3,1.25,.4,1)}
+@keyframes bow{0%{transform:none;filter:none}18%{transform:translateY(-12px) scale(1.1) rotate(-5deg);filter:brightness(1.6) drop-shadow(0 0 8px rgba(243,221,152,.9))}
+  38%{transform:translateY(-14px) scale(1.12) rotate(4deg)}58%{transform:translateY(-6px) scale(1.05) rotate(-2deg);filter:brightness(1.25) drop-shadow(0 0 6px rgba(243,221,152,.6))}
+  78%{transform:translateY(1px) scale(.99) rotate(.6deg)}100%{transform:none;filter:none}}
+.altar.tap .a-glint{animation:glint .9s var(--ease-in-out) .15s}
+@keyframes glint{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(170px)}}
+.altar.tap .a-ring{animation:ring 1s var(--ease-out) .12s}
+@keyframes ring{0%{opacity:.9;transform:scale(.5);stroke-width:3}100%{opacity:0;transform:scale(3.4);stroke-width:.4}}
+</style>
+</head>
+<body class="intro-on" data-active="site">
+
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="veil"></div>
+  <div class="temple" id="temple"></div>
+  <button class="skip" type="button" id="skip" tabindex="-1">Skip</button>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#" aria-label="Janderle Reyes home" id="brand">
+    <img class="b-crown" id="b-crown" src="img/logo-crown.png" alt="">
+    <img class="b-name" src="img/logo-name.png" alt="">
+  </a>
+  <nav aria-label="Main">
+    <div class="links" id="links">
+      <a href="#why" data-i18n="nav.why">Why balance</a>
+      <a href="#pillars" data-i18n="nav.pillars">The four pillars</a>
+      <a href="#assessment" data-i18n="nav.assess">Take the assessment</a>
+      <a href="#oil" data-i18n="nav.oil">Jojoba oil</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language" data-active="en">
+      <button type="button" aria-pressed="true" data-lang="en">EN</button>
+      <button type="button" aria-pressed="false" data-lang="es">ES</button>
+    </div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="links" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="l1" d="M3 7h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17h18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<!-- ================= SITE ================= -->
+<main data-view="site" id="site">
+<section class="hero">
+  <figure>
+    <img src="img/janderle.jpg" alt="Janderle Reyes in a black dress on a marble staircase" fetchpriority="high">
+  </figure>
+  <div class="copy">
+    <h1>
+      <span class="line"><span data-i18n="hero.l1">Your refuge</span></span>
+      <span class="line"><span data-i18n="hero.l2">from the</span></span>
+      <span class="line"><span data-i18n="hero.l3">world.</span></span>
+    </h1>
+    <div class="after">
+      <p class="lede" data-i18n="hero.lede">A balanced life rests on four pillars: spiritual, intellectual, physical and social. When one is weak, the others carry the weight.</p>
+      <p class="mission" data-i18n="hero.mission">We know our eternal identity as creators. Through balance in the four pillars of life, we serve the world and fulfill our divine purpose as children of God.</p>
+      <div class="actions">
+        <a class="btn solid" href="#assessment" data-i18n="hero.cta1">Take the balance assessment</a>
+        <a class="btn ghost" href="#why" data-i18n="hero.cta2">Why four pillars?</a>
+      </div>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="why" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div>
+      <h2 id="why-h" class="sr" data-i18n="why.h">Why balance</h2>
+      <blockquote class="verse"><span data-i18n="why.verse">"And Jesus increased in wisdom and stature, and in favour with God and man."</span>
+        <cite class="verse-ref" data-i18n="why.ref">Luke 2:52, King James Version</cite></blockquote>
+    </div>
+    <div class="body">
+      <p data-i18n-html="why.p1">One verse names the whole of a growing life. <strong>Wisdom</strong> is the mind. <strong>Stature</strong> is the body. <strong>Favour with God</strong> is the spirit. <strong>Favour with man</strong> is the people around us.</p>
+      <p data-i18n-html="why.p2">Modern research keeps arriving at the same place: each of these four areas measurably changes how long and how well we live, and none of them works alone.</p>
+      <ul class="map" id="why-map"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="deep" id="pillars" aria-labelledby="deep-h">
+  <div class="wrap">
+    <div class="wheel-col">
+      <div class="wheel-sticky">
+        <h2 id="deep-h" class="sr" data-i18n="deep.h">The four pillars</h2>
+        <div class="altar" id="altar" role="group" aria-label="The four pillars">
+          <div class="mist m1"></div><div class="mist m2"></div><div class="mist m3"></div>
+          <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="altar-svg" id="altar-svg"></div>
+          <div class="fog"></div>
+        </div>
+        <p class="altar-prog" id="altar-prog" aria-live="polite"></p>
+        <a class="btn solid altar-cta" id="altar-cta" href="#assessment" hidden></a>
+        <p class="wheel-note" data-i18n="deep.note">Tap a pillar to jump to it. Each one you explore lights a piece of the crown.</p>
+      </div>
+    </div>
+    <div id="deep-list"></div>
+  </div>
+</section>
+
+<section class="links-sec" aria-labelledby="links-h">
+  <div class="wrap">
+    <h2 id="links-h" data-i18n="links.h">The pillars hold each other up</h2>
+    <div class="chain" id="chain"></div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div>
+      <h2 id="cta-h" data-i18n="cta.h">Where are you strong, and where are you leaning?</h2>
+      <p data-i18n="cta.p">Janderle's balance assessment starts with a free exploration of everything that resonates with you, then nine short questions. She reviews every answer herself and sends you a personal assessment with your balance wheel.</p>
+      <p class="meta" data-i18n="cta.meta">10 questions, about 12 minutes. Private, and free.</p>
+      <div class="actions"><a class="btn solid" href="#assessment" data-i18n="cta.btn">Start the assessment</a></div>
+    </div>
+    <svg id="cta-wheel" viewBox="0 0 340 340" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="oil" id="oil" aria-labelledby="oil-h">
+  <div class="wrap">
+    <div class="bottle">
+      <img class="main reveal" src="img/bottle.jpg" alt="Janderle Reyes jojoba oil bottle with gold crown label">
+      <img class="inset reveal" src="img/ig-dropper.jpg" alt="A drop of jojoba oil falling into the bottle">
+    </div>
+    <div>
+      <p class="eyebrow-c" data-i18n="oil.k">A small ritual for the physical pillar</p>
+      <h2 id="oil-h" data-i18n="oil.h">Jojoba Oil</h2>
+      <p class="sub" data-i18n="oil.sub">Pure. Potent. Intentional. One clean oil for your whole routine.</p>
+      <div class="price-row"><span class="price">$20</span><span class="tag" data-i18n="oil.new">New</span></div>
+      <ul class="uses">
+        <li data-i18n="oil.u1">Works for every skin type</li>
+        <li data-i18n="oil.u2">Removes makeup and impurities</li>
+        <li data-i18n="oil.u3">Supports your skin's natural balance</li>
+        <li data-i18n="oil.u4">Non-comedogenic, won't clog pores</li>
+      </ul>
+      <div class="actions">
+        <a class="btn solid" href="https://www.janderlereyes.com/category/all-products" data-i18n="oil.buy">Buy for $20</a>
+        <a class="btn ghost" href="https://www.janderlereyes.com/ingredients" data-i18n="oil.ing">See ingredients</a>
+      </div>
+      <blockquote class="review">
+        <p data-i18n="oil.review">"My skin is always so oily during the day, but using it once at night stopped me from dabbing my face with tissues all day."</p>
+        <cite data-i18n="oil.cite">Top review of the month</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="feed" aria-labelledby="feed-h">
+  <div class="wrap">
+    <div class="feed-head">
+      <h2 id="feed-h" data-i18n="feed.h">From Instagram</h2>
+      <a href="https://www.instagram.com/innerandouterbalanceut/">@innerandouterbalanceut</a>
+    </div>
+    <div class="strip">
+      <a href="https://www.instagram.com/innerandouterbalanceut/p/DYP2tFBtPcn/"><img src="img/ig-quilted.jpg" alt="Janderle Reyes jojoba in a black quilted box"></a>
+      <a href="https://www.instagram.com/innerandouterbalanceut/p/DYk-GFxPCDh/"><img src="img/ig-stone.jpg" alt="Jojoba oil bottle on a dark stone"></a>
+      <a href="https://www.instagram.com/innerandouterbalanceut/p/DYV4nS7lELC/"><img src="img/ig-marble.jpg" alt="Jojoba oil bottle on blue marble"></a>
+      <a href="https://www.instagram.com/innerandouterbalanceut/p/DY2t3PWSv3J/"><img src="img/ig-balance-oil.jpg" alt="Balance Beauty Oil: hydrates, balances, restores glow"></a>
+      <a href="https://www.instagram.com/innerandouterbalanceut/"><img src="img/ig-dropper.jpg" alt="A drop of jojoba oil falling into the bottle"></a>
+    </div>
+  </div>
+</section>
+
+<section class="registry" id="registry" aria-labelledby="reg-h">
+  <img id="parallax" src="img/mountains.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 id="reg-h" data-i18n="reg.h">Get featured in The Reyes Registry</h2>
+    <div>
+      <p data-i18n="reg.p">The Reyes Registry recognizes founders, creators and businesses that show distinction, impact and excellence in their field. Tell us what makes your work stand out.</p>
+      <div class="actions"><a class="btn solid" href="https://www.janderlereyes.com/apply" data-i18n="reg.cta">Apply to be featured</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#top" aria-label="Back to top"><img class="f-logo" src="img/logo-full.png" alt="Janderle Reyes, Inner and Outer Balance"></a>
+      <p data-i18n="ft.note" style="max-width:44ch">The research on this page shows associations found in large studies. It is general education, not medical advice.</p>
+    </div>
+    <div>
+      <h3 data-i18n="ft.follow">Follow</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/innerandouterbalanceut/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/JanderleReyes">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@janderle_reyes">TikTok</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 data-i18n="ft.help">Help</h3>
+      <ul>
+        <li><a href="#assessment" data-i18n="nav.assess">Take the assessment</a></li>
+        <li><a href="https://www.janderlereyes.com/book-online" data-i18n="ft.book">Book online</a></li>
+        <li><a href="https://www.janderlereyes.com/contact" data-i18n="ft.contact">Contact</a></li>
+        <li><a href="#studio" data-i18n="ft.studio">Janderle's studio (demo)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© <span id="yr"></span> Janderle Reyes</span>
+    <span><a href="https://www.janderlereyes.com/privacy-policy" data-i18n="ft.priv">Privacy</a> &nbsp; <a href="https://www.janderlereyes.com/terms-and-conditions" data-i18n="ft.terms">Terms</a></span>
+  </div>
+</footer>
+</main>
+
+<!-- ================= ASSESSMENT ================= -->
+<div data-view="assess">
+  <div class="app-bar">
+    <a class="brand" href="#" aria-label="Back to Janderle Reyes home"><img class="b-crown" src="img/logo-crown.png" alt=""><img class="b-name" src="img/logo-name.png" alt=""></a>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language" data-active="en"><button type="button" aria-pressed="true" data-lang="en">EN</button><button type="button" aria-pressed="false" data-lang="es">ES</button></div>
+      <a class="back" href="#" data-i18n="app.exit">Exit</a>
+    </div>
+  </div>
+  <div class="qwrap" id="qwrap"></div>
+</div>
+
+<!-- ================= STUDIO ================= -->
+<div data-view="studio">
+  <div class="app-bar">
+    <a class="brand" href="#" aria-label="Back to Janderle Reyes home"><img class="b-crown" src="img/logo-crown.png" alt=""><img class="b-name" src="img/logo-name.png" alt=""></a>
+    <div class="right">
+      <span class="demo-pill" data-i18n="st.demo">Demo with sample clients</span>
+      <div class="lang" role="group" aria-label="Language" data-active="en"><button type="button" aria-pressed="true" data-lang="en">EN</button><button type="button" aria-pressed="false" data-lang="es">ES</button></div>
+      <a class="back" href="#" data-i18n="app.site">View site</a>
+    </div>
+  </div>
+  <div class="studio">
+    <aside class="side" id="side" aria-label="Clients"></aside>
+    <section class="main" id="studio-main" aria-live="polite"></section>
+  </div>
+</div>
+
+<!-- ================= REPORT ================= -->
+<div data-view="report">
+  <div class="app-bar">
+    <a class="brand" href="#" aria-label="Back to Janderle Reyes home"><img class="b-crown" src="img/logo-crown.png" alt=""><img class="b-name" src="img/logo-name.png" alt=""></a>
+    <div class="right">
+      <a class="back" href="#studio" data-i18n="rp.back">Back to studio</a>
+      <button class="btn line" type="button" onclick="print()" data-i18n="rp.print">Print or save PDF</button>
+    </div>
+  </div>
+  <div class="report" id="report"></div>
+</div>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+/* ================= CONTENT (EN / ES) ================= */
+const BOOK="https://www.janderlereyes.com/book-online";
+const base="https://www.janderlereyes.com/";
+const PCOL={spiritual:"var(--sp)",intellectual:"var(--in)",physical:"var(--ph)",social:"var(--so)"};
+const PHEX={spiritual:"#B8862B",intellectual:"#3F6FB0",physical:"#2F8A63",social:"#8E4FA8"};
+const ORDER=["spiritual","intellectual","physical","social"];
+
+const T={
+en:{
+"nav.why":"Why balance","nav.pillars":"The four pillars","nav.assess":"Take the assessment","nav.oil":"Jojoba oil",
+"hero.l1":"Your refuge","hero.l2":"from the","hero.l3":"world.",
+"hero.lede":"A balanced life rests on four pillars: spiritual, intellectual, physical and social. When one is weak, the others carry the weight.",
+"hero.mission":"We know our eternal identity as creators. Through balance in the four pillars of life, we serve the world and fulfill our divine purpose as children of God.",
+"hero.cta1":"Take the balance assessment","hero.cta2":"Why four pillars?",
+"why.h":"Why balance","why.verse":"“And Jesus increased in wisdom and stature, and in favour with God and man.”","why.ref":"Luke 2:52, King James Version",
+"why.p1":"One verse names the whole of a growing life. <strong>Wisdom</strong> is the mind. <strong>Stature</strong> is the body. <strong>Favour with God</strong> is the spirit. <strong>Favour with man</strong> is the people around us.",
+"why.p2":"Modern research keeps arriving at the same place: each of these four areas measurably changes how long and how well we live, and none of them works alone.",
+"deep.h":"The four pillars","deep.note":"Tap a pillar to jump to it. Each one you explore lights a piece of the crown.","alt.prog":"{n} of 4 pillars explored","alt.done":"The crown is complete.","alt.cta":"See where you stand",
+"links.h":"The pillars hold each other up",
+"cta.h":"Where are you strong, and where are you leaning?",
+"cta.p":"Janderle's balance assessment starts with a free exploration of everything that resonates with you, then nine short questions. She reviews every answer herself and sends you a personal assessment with your balance wheel.",
+"cta.meta":"10 questions, about 12 minutes. Private, and free.","cta.btn":"Start the assessment",
+"oil.k":"A small ritual for the physical pillar","oil.h":"Jojoba Oil","oil.sub":"Pure. Potent. Intentional. One clean oil for your whole routine.","oil.new":"New",
+"oil.u1":"Works for every skin type","oil.u2":"Removes makeup and impurities","oil.u3":"Supports your skin's natural balance","oil.u4":"Non-comedogenic, won't clog pores",
+"oil.buy":"Buy for $20","oil.ing":"See ingredients",
+"oil.review":"“My skin is always so oily during the day, but using it once at night stopped me from dabbing my face with tissues all day.”","oil.cite":"Top review of the month",
+"feed.h":"From Instagram",
+"reg.h":"Get featured in The Reyes Registry","reg.p":"The Reyes Registry recognizes founders, creators and businesses that show distinction, impact and excellence in their field. Tell us what makes your work stand out.","reg.cta":"Apply to be featured",
+"ft.note":"The research on this page shows associations found in large studies. It is general education, not medical advice.",
+"ft.follow":"Follow","ft.help":"Help","ft.book":"Book online","ft.contact":"Contact","ft.studio":"Janderle's studio (demo)","ft.priv":"Privacy","ft.terms":"Terms",
+"app.exit":"Exit","app.site":"View site","st.demo":"Demo with sample clients","rp.back":"Back to studio","rp.print":"Print or save PDF",
+"try":"Try this week","ask":"Ask yourself","explore":"Explore on Janderle's site","source":"Source"
+},
+es:{
+"nav.why":"Por qué el balance","nav.pillars":"Los cuatro pilares","nav.assess":"Haz la evaluación","nav.oil":"Aceite de jojoba",
+"hero.l1":"Tu refugio","hero.l2":"del","hero.l3":"mundo.",
+"hero.lede":"Una vida en balance descansa sobre cuatro pilares: espiritual, intelectual, físico y social. Cuando uno se debilita, los otros cargan el peso.",
+"hero.mission":"Conocemos nuestra identidad eterna como creadores. Con balance en los cuatro pilares de la vida, servimos al mundo y cumplimos nuestro propósito divino como hijos de Dios.",
+"hero.cta1":"Haz la evaluación de balance","hero.cta2":"¿Por qué cuatro pilares?",
+"why.h":"Por qué el balance","why.verse":"“Y Jesús crecía en sabiduría, y en edad, y en gracia para con Dios y los hombres.”","why.ref":"Lucas 2:52, Reina-Valera 1909",
+"why.p1":"Un solo versículo nombra toda una vida que crece. La <strong>sabiduría</strong> es la mente. La <strong>edad</strong> (la estatura) es el cuerpo. La <strong>gracia para con Dios</strong> es el espíritu. La <strong>gracia para con los hombres</strong> es la gente que nos rodea.",
+"why.p2":"La investigación moderna llega una y otra vez al mismo lugar: cada una de estas cuatro áreas cambia de forma medible cuánto y qué tan bien vivimos, y ninguna funciona sola.",
+"deep.h":"Los cuatro pilares","deep.note":"Toca un pilar para ir a él. Cada pilar que exploras enciende una pieza de la corona.","alt.prog":"{n} de 4 pilares explorados","alt.done":"La corona está completa.","alt.cta":"Descubre dónde estás",
+"links.h":"Los pilares se sostienen entre sí",
+"cta.h":"¿Dónde estás fuerte y hacia dónde te estás inclinando?",
+"cta.p":"La evaluación de balance de Janderle empieza con una exploración libre de todo lo que resuena contigo, y luego nueve preguntas cortas. Ella revisa cada respuesta personalmente y te envía una evaluación personal con tu rueda de balance.",
+"cta.meta":"10 preguntas, unos 12 minutos. Privada y gratis.","cta.btn":"Empezar la evaluación",
+"oil.k":"Un pequeño ritual para el pilar físico","oil.h":"Aceite de Jojoba","oil.sub":"Puro. Potente. Intencional. Un solo aceite limpio para toda tu rutina.","oil.new":"Nuevo",
+"oil.u1":"Para todo tipo de piel","oil.u2":"Quita el maquillaje y las impurezas","oil.u3":"Apoya el balance natural de tu piel","oil.u4":"No comedogénico, no tapa los poros",
+"oil.buy":"Comprar por $20","oil.ing":"Ver ingredientes",
+"oil.review":"“Mi piel siempre es muy grasosa durante el día, pero usarlo una vez en la noche hizo que ya no tuviera que secarme la cara con pañuelos todo el día.”","oil.cite":"Mejor reseña del mes",
+"feed.h":"En Instagram",
+"reg.h":"Aparece en The Reyes Registry","reg.p":"The Reyes Registry reconoce a fundadores, creadores y negocios que destacan por su distinción, impacto y excelencia. Cuéntanos qué hace especial tu trabajo.","reg.cta":"Aplicar para aparecer",
+"ft.note":"La investigación en esta página muestra asociaciones encontradas en estudios grandes. Es educación general, no consejo médico.",
+"ft.follow":"Síguenos","ft.help":"Ayuda","ft.book":"Reservar en línea","ft.contact":"Contacto","ft.studio":"Estudio de Janderle (demo)","ft.priv":"Privacidad","ft.terms":"Términos",
+"app.exit":"Salir","app.site":"Ver el sitio","st.demo":"Demo con clientes de ejemplo","rp.back":"Volver al estudio","rp.print":"Imprimir o guardar PDF",
+"try":"Prueba esta semana","ask":"Pregúntate","explore":"Explora en el sitio de Janderle","source":"Fuente"
+}};
+
+const PILLARS={
+spiritual:{
+ en:{name:"Spiritual",side:"Inner pillar",lead:"Faith, purpose and the sense that your life is part of something greater. It is the pillar that gives the other three a reason.",
+  facts:[["2.4×","Adults over 50 with the lowest sense of life purpose had about 2.4 times the risk of dying during the study as those with the highest.","JAMA Network Open, 2019 (6,985 adults)","https://pmc.ncbi.nlm.nih.gov/articles/PMC6632139/"],
+   ["33%","Women who attended religious services more than once a week were 33% less likely to die over the follow up than women who never attended.","JAMA Internal Medicine, 2016 (74,534 women)","https://pubmed.ncbi.nlm.nih.gov/27183175/"],
+   ["22","countries in the Global Flourishing Study, with more than 200,000 people. Weekly religious attendance was consistently linked to higher well-being.","Global Flourishing Study, 2025","https://hfh.fas.harvard.edu/post/insights-from-the-global-flourishing-study"]],
+  practice:"Start each morning with five quiet minutes of prayer, scripture or stillness, before you look at your phone.",
+  ask:"What would I do differently this week if I fully believed my life has a divine purpose?",
+  explore:[["Quotes and inspiration","general-5"],["Feminine energy","feminine-energy"],["Music","music"]]},
+ es:{name:"Espiritual",side:"Pilar interior",lead:"Fe, propósito y la certeza de que tu vida es parte de algo más grande. Es el pilar que les da una razón a los otros tres.",
+  facts:[["2.4×","Los adultos mayores de 50 con el menor sentido de propósito tuvieron cerca de 2.4 veces el riesgo de morir durante el estudio que quienes tenían el mayor.","JAMA Network Open, 2019 (6,985 adultos)","https://pmc.ncbi.nlm.nih.gov/articles/PMC6632139/"],
+   ["33%","Las mujeres que asistían a servicios religiosos más de una vez por semana tuvieron 33% menos probabilidad de morir durante el seguimiento que las que nunca asistían.","JAMA Internal Medicine, 2016 (74,534 mujeres)","https://pubmed.ncbi.nlm.nih.gov/27183175/"],
+   ["22","países en el Global Flourishing Study, con más de 200,000 personas. Asistir a servicios religiosos cada semana se asoció constantemente con mayor bienestar.","Global Flourishing Study, 2025","https://hfh.fas.harvard.edu/post/insights-from-the-global-flourishing-study"]],
+  practice:"Empieza cada mañana con cinco minutos de oración, escrituras o silencio, antes de mirar el teléfono.",
+  ask:"¿Qué haría diferente esta semana si creyera por completo que mi vida tiene un propósito divino?",
+  explore:[["Frases e inspiración","general-5"],["Energía femenina","feminine-energy"],["Música","music"]]}},
+intellectual:{
+ en:{name:"Intellectual",side:"Inner pillar",lead:"A mind that keeps learning, wondering and creating. Not only staying busy, but stretching.",
+  facts:[["3 mo.","Older adults who spent about 15 hours a week learning a demanding new skill, digital photography or quilting, improved their memory. Social activities alone did not.","Psychological Science, 2014 (Synapse Project)","https://pubmed.ncbi.nlm.nih.gov/24214244/"],
+   ["23 mo.","Adults over 50 who read books lived about 23 months longer than people who didn't read at all, over 12 years of follow up.","Social Science & Medicine, Yale, 2016 (3,635 adults)","https://www.weforum.org/stories/2016/10/want-to-live-longer-read-a-book/"],
+   ["~45%","of dementia cases worldwide are linked to 14 risk factors we can change, including less education, social isolation, physical inactivity and depression.","The Lancet Commission on dementia, 2024","https://www.thelancet.com/commissions/dementia-prevention-intervention-care"]],
+  practice:"Pick one thing you have never done, a language, an instrument, a craft, and give it 20 minutes a day. It should feel like effort; easy doesn't count.",
+  ask:"When was the last time I was a beginner at something?",
+  explore:[["Best books","about-3"],["Classes","classes"],["Janderle's thoughts","janderle-s-thought"]]},
+ es:{name:"Intelectual",side:"Pilar interior",lead:"Una mente que sigue aprendiendo, preguntando y creando. No solo mantenerse ocupada, sino estirarse.",
+  facts:[["3 meses","Adultos mayores que dedicaron unas 15 horas por semana a aprender algo exigente y nuevo, fotografía digital o quilting, mejoraron su memoria. Las actividades sociales por sí solas no.","Psychological Science, 2014 (Synapse Project)","https://pubmed.ncbi.nlm.nih.gov/24214244/"],
+   ["23 meses","Los adultos mayores de 50 que leían libros vivieron unos 23 meses más que quienes no leían nada, en 12 años de seguimiento.","Social Science & Medicine, Yale, 2016 (3,635 adultos)","https://www.weforum.org/stories/2016/10/want-to-live-longer-read-a-book/"],
+   ["~45%","de los casos de demencia en el mundo se asocian a 14 factores de riesgo que sí podemos cambiar, como menos educación, aislamiento social, inactividad física y depresión.","Comisión de The Lancet sobre demencia, 2024","https://www.thelancet.com/commissions/dementia-prevention-intervention-care"]],
+  practice:"Escoge algo que nunca hayas hecho, un idioma, un instrumento, una manualidad, y dale 20 minutos al día. Debe costarte; si es fácil no cuenta.",
+  ask:"¿Cuándo fue la última vez que fui principiante en algo?",
+  explore:[["Mejores libros","about-3"],["Clases","classes"],["Pensamientos de Janderle","janderle-s-thought"]]}},
+physical:{
+ en:{name:"Physical",side:"Outer pillar",lead:"Movement, rest, nourishment and care for the body you've been given. It is the ground the other pillars stand on.",
+  facts:[["20–30%","higher risk of death for people who are not active enough, compared with people who are.","World Health Organization, 2024","https://www.who.int/news-room/fact-sheets/detail/physical-activity"],
+   ["218","clinical trials: walking or jogging, yoga and strength training all reduced depression, and the more vigorous the activity, the bigger the benefit.","The BMJ, 2024 (14,170 people)","https://www.bmj.com/content/384/bmj-2023-075847"],
+   ["30.5%","of US adults sleep less than 7 hours a night. Short sleep is linked to obesity, diabetes, heart disease and frequent mental distress.","CDC, National Center for Health Statistics, 2024 data","https://www.cdc.gov/nchs/data/databriefs/db559.pdf"]],
+  practice:"Aim for the World Health Organization's minimum of 150 minutes of movement a week: 30 minutes, five days. Protect 7 hours of sleep like an appointment.",
+  ask:"Does my body feel like a home I take care of, or a vehicle I keep pushing?",
+  explore:[["Jojoba oil","about"],["Health","health"],["Dance socials","projects-8"]]},
+ es:{name:"Físico",side:"Pilar exterior",lead:"Movimiento, descanso, alimento y cuidado del cuerpo que te fue dado. Es el suelo sobre el que se paran los otros pilares.",
+  facts:[["20–30%","más riesgo de muerte para las personas que no son lo suficientemente activas, comparadas con las que sí lo son.","Organización Mundial de la Salud, 2024","https://www.who.int/news-room/fact-sheets/detail/physical-activity"],
+   ["218","ensayos clínicos: caminar o trotar, yoga y entrenamiento de fuerza redujeron la depresión, y mientras más vigorosa la actividad, mayor el beneficio.","The BMJ, 2024 (14,170 personas)","https://www.bmj.com/content/384/bmj-2023-075847"],
+   ["30.5%","de los adultos en Estados Unidos duerme menos de 7 horas. Dormir poco se asocia con obesidad, diabetes, enfermedades del corazón y angustia mental frecuente.","CDC, Centro Nacional de Estadísticas de Salud, datos de 2024","https://www.cdc.gov/nchs/data/databriefs/db559.pdf"]],
+  practice:"Busca el mínimo de la Organización Mundial de la Salud: 150 minutos de movimiento por semana, 30 minutos cinco días. Protege tus 7 horas de sueño como una cita.",
+  ask:"¿Mi cuerpo se siente como un hogar que cuido, o como un vehículo que sigo empujando?",
+  explore:[["Aceite de jojoba","about"],["Salud","health"],["Noches de baile","projects-8"]]}},
+social:{
+ en:{name:"Social",side:"Outer pillar",lead:"Real connection, belonging and service. The people who know you, and the people you lift.",
+  facts:[["50%","greater likelihood of survival for people with stronger social relationships, across 148 studies and 308,849 people. The research was led at BYU, in Provo.","PLOS Medicine, 2010 (Holt-Lunstad et al.)","https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316"],
+   ["15","cigarettes a day: the health risk of lacking social connection is comparable to smoking that many. About half of US adults report feeling lonely.","US Surgeon General advisory, 2023","https://www.npr.org/2023/05/02/1173418268/loneliness-connection-mental-health-dementia-surgeon-generalamerica.html"],
+   ["50 → 80","How satisfied people were in their relationships at age 50 predicted their health at 80 better than their cholesterol did.","Harvard Study of Adult Development, since 1938","https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"]],
+  practice:"Put one in-person visit on the calendar this week, and do one quiet act of service for someone who won't expect it.",
+  ask:"Who would I call at 2 a.m., and when did I last tell them they matter?",
+  explore:[["Event invitations","projects-8-1"],["Concerts","projects-8-2"],["Recommended places","general-1"],["Featured entrepreneurs","entrepreneurs"]]},
+ es:{name:"Social",side:"Pilar exterior",lead:"Conexión real, pertenencia y servicio. La gente que te conoce, y la gente a la que levantas.",
+  facts:[["50%","más probabilidad de supervivencia para las personas con relaciones sociales más fuertes, en 148 estudios y 308,849 personas. La investigación se hizo en BYU, en Provo.","PLOS Medicine, 2010 (Holt-Lunstad y colegas)","https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316"],
+   ["15","cigarrillos al día: el riesgo para la salud de vivir sin conexión social es comparable a fumar esa cantidad. Cerca de la mitad de los adultos en Estados Unidos dice sentirse solo.","Aviso del Cirujano General de EE. UU., 2023","https://www.npr.org/2023/05/02/1173418268/loneliness-connection-mental-health-dementia-surgeon-generalamerica.html"],
+   ["50 → 80","Qué tan satisfechas estaban las personas con sus relaciones a los 50 predijo su salud a los 80 mejor que su colesterol.","Estudio de Desarrollo Adulto de Harvard, desde 1938","https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"]],
+  practice:"Agenda una visita en persona esta semana, y haz un acto de servicio en silencio por alguien que no lo espere.",
+  ask:"¿A quién llamaría a las 2 de la mañana, y cuándo fue la última vez que le dije que importa?",
+  explore:[["Invitaciones a eventos","projects-8-1"],["Conciertos","projects-8-2"],["Lugares recomendados","general-1"],["Emprendedores destacados","entrepreneurs"]]}}
+};
+
+const CHAIN={
+en:[{p:["spiritual","social"],h:"Faith gathers people",t:"Harvard researchers found that part of the benefit of attending services comes from more social support, less depression and a more hopeful outlook.",src:"Harvard T.H. Chan School of Public Health, 2016",u:"https://news.harvard.edu/gazette/story/newsplus/frequent-religious-service-attendance-linked-with-decreased-mortality-risk-among-women/"},
+ {p:["physical","intellectual"],h:"Moving the body steadies the mind",t:"Exercise works against depression alongside therapy and medication, and physical inactivity is one of the 14 changeable risk factors for dementia.",src:"The BMJ, 2024; The Lancet, 2024",u:"https://www.bmj.com/content/384/bmj-2023-075847"},
+ {p:["social","intellectual"],h:"Connection protects the mind",t:"Social isolation is on the same dementia list, and in the Harvard study people with strong social support showed less mental decline as they aged.",src:"Harvard Study of Adult Development",u:"https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"}],
+es:[{p:["spiritual","social"],h:"La fe reúne a la gente",t:"Investigadores de Harvard encontraron que parte del beneficio de asistir a servicios religiosos viene de más apoyo social, menos depresión y una visión más esperanzada.",src:"Harvard T.H. Chan School of Public Health, 2016",u:"https://news.harvard.edu/gazette/story/newsplus/frequent-religious-service-attendance-linked-with-decreased-mortality-risk-among-women/"},
+ {p:["physical","intellectual"],h:"Mover el cuerpo calma la mente",t:"El ejercicio ayuda contra la depresión junto con la terapia y los medicamentos, y la inactividad física es uno de los 14 factores de riesgo de demencia que se pueden cambiar.",src:"The BMJ, 2024; The Lancet, 2024",u:"https://www.bmj.com/content/384/bmj-2023-075847"},
+ {p:["social","intellectual"],h:"La conexión protege la mente",t:"El aislamiento social está en la misma lista de la demencia, y en el estudio de Harvard las personas con buen apoyo social tuvieron menos deterioro mental al envejecer.",src:"Estudio de Desarrollo Adulto de Harvard",u:"https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"}]
+};
+
+/* ---------- assessment ---------- */
+const Q={
+en:{
+ introH:"Your balance assessment",introP:"This is how Janderle gets to know you before she writes your personal assessment. There are no right answers.",
+ introL:["Question 1 is a free exploration. Take 5 to 10 minutes and write whatever comes.","Questions 2 to 9 are quick, from 1 to 10, two for each pillar.","Question 10 is your vision for the next 90 days.","Your answers save on this device as you go."],
+ start:"Begin",of:"of",next:"Continue",back:"Back",finish:"See my wheel",pick:"Choose a number from 1 to 10 to continue.",
+ freeH:"Take a moment to explore everything that represents you, resonates with you or catches your attention.",
+ freeP:"Include colors, symbols, objects, animals, movies, music, places, aesthetics, memories, interests, talents, emotions, beliefs, values, dreams, aspirations and recurring patterns you've noticed in your life. Write freely, without organizing, connecting or interpreting yet.",
+ freeTags:["Colors","Symbols","Objects","Animals","Movies","Music","Places","Aesthetics","Memories","Interests","Talents","Emotions","Beliefs","Values","Dreams","Aspirations","Patterns"],
+ words:"words",minutes:"min writing",freeEmpty:"Even a few words help Janderle. You can also come back to this.",
+ scale:[
+  ["spiritual","How connected do I feel to God, or to something greater than myself?","Not at all","Deeply"],
+  ["spiritual","How clearly do I know my purpose, and live by my values day to day?","Not clear","Very clear"],
+  ["intellectual","How often am I learning something new that truly challenges me?","Rarely","Every week"],
+  ["intellectual","How clear, calm and focused does my mind feel most days?","Scattered","Clear and calm"],
+  ["physical","How well am I moving my body, close to 150 minutes a week?","Barely","Fully"],
+  ["physical","How rested and nourished do I feel: 7 or more hours of sleep, and food that fuels me?","Depleted","Fully rested"],
+  ["social","How supported and understood do I feel by the people closest to me?","Alone","Fully supported"],
+  ["social","How often do I spend real, in-person time connecting with or serving others?","Rarely","Almost daily"]],
+ visionH:"Imagine your life in balance 90 days from now. What is different?",visionP:"Describe a normal day. Then pick the pillar you want to start with.",focus:"I want to start with",
+ contactH:"Where should Janderle send your assessment?",name:"Full name",email:"Email",phone:"Phone (optional)",consent:"I agree that Janderle can read my answers to prepare my personal assessment.",
+ errContact:"Add your name, a valid email and your consent to continue.",
+ doneH:"Thank you. Your answers are with Janderle.",doneP:"Here is a first look at your balance wheel. Janderle will read your exploration and your answers, and send you your personal assessment by email.",
+ doneDemo:"Demo: open Janderle's studio to see how she reviews it",home:"Back to the site"},
+es:{
+ introH:"Tu evaluación de balance",introP:"Así es como Janderle te conoce antes de escribir tu evaluación personal. No hay respuestas correctas.",
+ introL:["La pregunta 1 es una exploración libre. Tómate de 5 a 10 minutos y escribe lo que salga.","Las preguntas 2 a 9 son rápidas, del 1 al 10, dos por cada pilar.","La pregunta 10 es tu visión para los próximos 90 días.","Tus respuestas se guardan en este dispositivo mientras avanzas."],
+ start:"Comenzar",of:"de",next:"Continuar",back:"Atrás",finish:"Ver mi rueda",pick:"Elige un número del 1 al 10 para continuar.",
+ freeH:"Dedica un tiempo a explorar todo lo que te representa, resuena contigo o capta tu atención.",
+ freeP:"Incluye colores, símbolos, objetos, animales, películas, música, lugares, estéticas, recuerdos, intereses, talentos, emociones, creencias, valores, sueños, aspiraciones y patrones recurrentes que has observado en tu vida. Escribe libremente, sin organizar, conectar ni interpretar todavía.",
+ freeTags:["Colores","Símbolos","Objetos","Animales","Películas","Música","Lugares","Estéticas","Recuerdos","Intereses","Talentos","Emociones","Creencias","Valores","Sueños","Aspiraciones","Patrones"],
+ words:"palabras",minutes:"min escribiendo",freeEmpty:"Aunque sean pocas palabras, le ayudan a Janderle. También puedes volver a esta pregunta.",
+ scale:[
+  ["spiritual","¿Qué tan conectada(o) me siento con Dios, o con algo más grande que yo?","Nada","Profundamente"],
+  ["spiritual","¿Qué tan claro tengo mi propósito, y qué tanto vivo según mis valores cada día?","Nada claro","Muy claro"],
+  ["intellectual","¿Qué tan seguido aprendo algo nuevo que de verdad me reta?","Casi nunca","Cada semana"],
+  ["intellectual","¿Qué tan clara, tranquila y enfocada se siente mi mente la mayoría de los días?","Dispersa","Clara y tranquila"],
+  ["physical","¿Qué tan bien muevo mi cuerpo, cerca de 150 minutos por semana?","Casi nada","Por completo"],
+  ["physical","¿Qué tan descansada(o) y bien alimentada(o) me siento: 7 horas o más de sueño, y comida que me da energía?","Agotada(o)","Muy descansada(o)"],
+  ["social","¿Qué tan apoyada(o) y comprendida(o) me siento por las personas más cercanas?","Sola(o)","Muy apoyada(o)"],
+  ["social","¿Qué tan seguido paso tiempo real, en persona, conectando con otros o sirviéndoles?","Casi nunca","Casi a diario"]],
+ visionH:"Imagina tu vida en balance dentro de 90 días. ¿Qué es diferente?",visionP:"Describe un día normal. Luego elige el pilar con el que quieres empezar.",focus:"Quiero empezar con",
+ contactH:"¿A dónde te envía Janderle tu evaluación?",name:"Nombre completo",email:"Correo",phone:"Teléfono (opcional)",consent:"Acepto que Janderle lea mis respuestas para preparar mi evaluación personal.",
+ errContact:"Escribe tu nombre, un correo válido y acepta para continuar.",
+ doneH:"Gracias. Tus respuestas ya están con Janderle.",doneP:"Aquí tienes un primer vistazo a tu rueda de balance. Janderle leerá tu exploración y tus respuestas, y te enviará tu evaluación personal por correo.",
+ doneDemo:"Demo: abre el estudio de Janderle para ver cómo lo revisa",home:"Volver al sitio"}
+};
+
+/* ---------- studio strings ---------- */
+const S={
+en:{clients:"Clients",overview:"Overview",sample:"Sample",status:{new:"New",draft:"Draft",sent:"Sent"},
+ balance:"Balance score",strong:"Strongest",weak:"Needs attention",gap:"Gap",of10:"out of 10",
+ wheel:"Balance wheel",vsAvg:"compared with all clients",client:"This client",avg:"All clients average",answers:"Answers, question by question",
+ explore:"Free exploration",themes:"Themes Janderle can look into",words:"Words that repeat",vision:"Vision for 90 days",focus:"Wants to start with",
+ draftH:"Assessment for the client",draftNote:"A first draft is written from the scores and the exploration. Edit anything before you send it.",
+ summary:"Personal message",rebuild:"Write draft again",save:"Save draft",send:"Mark as sent and open report",saved:"Draft saved.",
+ ovH:"All assessments",total:"Assessments",avgP:"Average by pillar",lowest:"Most common pillar needing attention",
+ none:"Nothing found in this category.",submitted:"Submitted",
+ cats:{colors:"Colors",nature:"Nature and animals",symbols:"Symbols and objects",art:"Music, film and art",places:"Places",emotions:"Emotions",values:"Values and beliefs",dreams:"Dreams and aspirations",talents:"Talents and interests",memories:"Memories and patterns"}},
+es:{clients:"Clientes",overview:"Resumen",sample:"Ejemplo",status:{new:"Nueva",draft:"Borrador",sent:"Enviada"},
+ balance:"Puntaje de balance",strong:"Más fuerte",weak:"Necesita atención",gap:"Diferencia",of10:"de 10",
+ wheel:"Rueda de balance",vsAvg:"comparada con todos los clientes",client:"Este cliente",avg:"Promedio de todos",answers:"Respuestas, pregunta por pregunta",
+ explore:"Exploración libre",themes:"Temas que Janderle puede explorar",words:"Palabras que se repiten",vision:"Visión a 90 días",focus:"Quiere empezar con",
+ draftH:"Evaluación para el cliente",draftNote:"El primer borrador se escribe a partir de los puntajes y la exploración. Edita lo que quieras antes de enviarlo.",
+ summary:"Mensaje personal",rebuild:"Volver a escribir el borrador",save:"Guardar borrador",send:"Marcar como enviada y abrir el reporte",saved:"Borrador guardado.",
+ ovH:"Todas las evaluaciones",total:"Evaluaciones",avgP:"Promedio por pilar",lowest:"Pilar que más seguido necesita atención",
+ none:"No se encontró nada en esta categoría.",submitted:"Enviada el",
+ cats:{colors:"Colores",nature:"Naturaleza y animales",symbols:"Símbolos y objetos",art:"Música, cine y arte",places:"Lugares",emotions:"Emociones",values:"Valores y creencias",dreams:"Sueños y aspiraciones",talents:"Talentos e intereses",memories:"Recuerdos y patrones"}}
+};
+
+const THEMES={
+colors:"rojo red azul blue verde green amarillo yellow negro black blanco white dorado golden gold oro morado purple rosa pink rosado naranja orange gris gray grey cafe brown plateado silver turquesa turquoise lila lavanda lavender beige vino burgundy esmeralda emerald",
+nature:"leon lion aguila eagle lobo wolf caballo horse mariposa butterfly mariposas butterflies perro dog gato cat pajaro bird pajaros birds colibri hummingbird oso bear tigre tiger delfin dolphin ballena whale mar sea oceano ocean montana montanas mountain mountains bosque forest flor flores flower flowers rio river sol sun luna moon estrellas stars estrella star lluvia rain arbol arboles tree trees desierto desert jardin garden atardecer sunset amanecer sunrise nieve snow",
+symbols:"corona crown cruz cross llave key espejo mirror vela velas candle candles libro libros book books anillo ring reloj clock brujula compass puerta door corazon heart ancla anchor pluma feather perla pearl perlas pearls diamante diamond rosario cristal crystal",
+art:"musica music cancion canciones song songs pelicula peliculas movie movies film salsa bachata jazz opera clasica classical disney series baile bailar dance dancing cantar singing piano guitarra guitar violin poesia poetry arte art museo museum ballet",
+places:"playa beach paris italia italy mexico utah iglesia church templo temple casa hogar home biblioteca library europa europe ciudad city campo countryside rancho ranch cocina kitchen cabana cabin pueblo town",
+emotions:"paz peace alegria joy miedo fear ansiedad anxiety tristeza sadness amor love calma calm gratitud gratitude esperanza hope soledad loneliness lonely feliz happy libertad freedom nostalgia enojo anger verguenza shame orgullo pride ternura tenderness",
+values:"fe faith dios god familia family honestidad honesty lealtad loyalty servicio service servir serve justicia justice respeto respect bondad kindness verdad truth humildad humility proposito purpose integridad integrity disciplina discipline",
+dreams:"sueno suenos dream dreams meta metas goal goals negocio business crear create legado legacy algun someday quiero wish deseo hijos children libertad",
+talents:"pintar paint painting dibujar draw drawing cocinar cook cooking escribir write writing fotografia photography diseno design moda fashion leer read reading ensenar teach teaching liderar lead organizar organize hablar speaking emprender maquillaje makeup",
+memories:"recuerdo recuerdos memory memories abuela grandmother abuelo grandfather nina nino ninez childhood siempre always nunca never otra vez again patron pattern repite repeat mama mom papa dad"
+};
+const STOP=new Set("the and that with for this have from what when your about just like into they there their them then than very more most also some been were will would could should because which while where being these those other only even ever much many such each into over under after before again always never yo mi mis me que con para por una uno unos unas los las del como pero cuando donde todo toda todos todas este esta esto estos estas ese esa eso muy mas tambien porque sobre entre hasta desde siempre cosas algo cada tengo tiene hace hacer ser estar fue son soy estoy".split(" "));
+
+/* ================= DRAFT TEMPLATES ================= */
+const DRAFT={
+en:{
+ band:{low:"needs care",mid:"growing",high:"strong"},
+ spiritual:{low:"Your spiritual pillar is asking for attention right now. That is not a judgment; it is often the first one we set aside when life gets loud. Start small: five quiet minutes each morning for prayer, scripture or stillness, before the phone.",
+  mid:"You have a real foundation in your spiritual life, and some days it feels closer than others. Choose one daily anchor, a time and a place for prayer or reflection, and protect it for the next 30 days.",
+  high:"Your spiritual pillar is a source of strength. Let it feed the others: bring that same sense of purpose into how you care for your body, your mind and your relationships."},
+ intellectual:{low:"Your mind wants something new to grow on. Pick one skill you have never tried and give it 20 minutes a day. Research shows it is the challenge, not just staying busy, that keeps the mind sharp.",
+  mid:"You are learning, but not always stretching. Trade one passive habit, scrolling or background TV, for a book or a class that makes you a beginner again.",
+  high:"Your curiosity is alive. Share it: teaching or creating something from what you learn will deepen it even more."},
+ physical:{low:"Your body is carrying a lot. Begin with the basics: a 20 to 30 minute walk most days and a fixed bedtime that gives you at least 7 hours. Small and steady beats big and rare.",
+  mid:"You are moving and resting some of the time. Build toward 150 minutes of movement a week, and treat sleep like an appointment you don't cancel.",
+  high:"Your physical pillar is strong. Keep it joyful and varied, and use that energy to support the pillars that are lower right now."},
+ social:{low:"You may be carrying more alone than you should. This week, reach out to one person you trust and plan time in person. Connection is not a luxury; it protects your health.",
+  mid:"You have people around you; deepen one or two of those relationships. A regular coffee, a walk, or serving together turns contact into real connection.",
+  high:"Your relationships are a gift. Consider who around you might need what you have: an invitation, a listening ear, a hand."},
+ open:(n)=>`Dear ${n},\n\nThank you for opening up so honestly. I read every word of your exploration and your answers.`,
+ strong:(p,s)=>`Your strongest pillar right now is ${p} (${s} out of 10). That strength is something we can build on.`,
+ weak:(p,s)=>`The pillar asking for the most care is ${p} (${s} out of 10). That is where I would like us to start.`,
+ focusSame:(p)=>`You also chose ${p} as where you want to begin, which tells me you already feel it.`,
+ focusDiff:(p)=>`You chose to start with ${p}, and we will honor that while we give the other pillar some attention too.`,
+ themes:(t)=>`In your exploration, some themes kept coming back: ${t}. I'd love to talk about what they mean to you.`,
+ close:"With love,\nJanderle"},
+es:{
+ band:{low:"necesita cuidado",mid:"en crecimiento",high:"fuerte"},
+ spiritual:{low:"Tu pilar espiritual está pidiendo atención en este momento. No es un juicio; muchas veces es el primero que dejamos a un lado cuando la vida hace ruido. Empieza con poco: cinco minutos de oración, escrituras o silencio cada mañana, antes del teléfono.",
+  mid:"Tienes una base real en tu vida espiritual, y hay días en que se siente más cerca que otros. Elige un ancla diaria, una hora y un lugar para orar o reflexionar, y protégela los próximos 30 días.",
+  high:"Tu pilar espiritual es una fuente de fuerza. Deja que alimente a los demás: lleva ese mismo sentido de propósito a cómo cuidas tu cuerpo, tu mente y tus relaciones."},
+ intellectual:{low:"Tu mente quiere algo nuevo para crecer. Escoge una habilidad que nunca hayas intentado y dale 20 minutos al día. La investigación muestra que es el reto, no solo estar ocupada(o), lo que mantiene la mente despierta.",
+  mid:"Estás aprendiendo, pero no siempre te estiras. Cambia un hábito pasivo, como el celular o la tele de fondo, por un libro o una clase que te vuelva principiante otra vez.",
+  high:"Tu curiosidad está viva. Compártela: enseñar o crear algo con lo que aprendes la hará todavía más profunda."},
+ physical:{low:"Tu cuerpo está cargando mucho. Empieza por lo básico: una caminata de 20 a 30 minutos casi todos los días y una hora fija para dormir que te dé al menos 7 horas. Poco y constante vale más que mucho y de vez en cuando.",
+  mid:"Te mueves y descansas parte del tiempo. Avanza hacia 150 minutos de movimiento por semana y trata el sueño como una cita que no cancelas.",
+  high:"Tu pilar físico está fuerte. Mantenlo alegre y variado, y usa esa energía para apoyar los pilares que hoy están más bajos."},
+ social:{low:"Quizá estás cargando sola(o) más de lo que deberías. Esta semana, busca a una persona de confianza y planea verse en persona. La conexión no es un lujo; protege tu salud.",
+  mid:"Tienes gente a tu alrededor; profundiza una o dos de esas relaciones. Un café fijo, una caminata o servir juntos convierte el contacto en conexión real.",
+  high:"Tus relaciones son un regalo. Piensa quién a tu alrededor podría necesitar lo que tú tienes: una invitación, alguien que escuche, una mano."},
+ open:(n)=>`Querida(o) ${n},\n\nGracias por abrirte con tanta honestidad. Leí cada palabra de tu exploración y de tus respuestas.`,
+ strong:(p,s)=>`Tu pilar más fuerte en este momento es el ${p.toLowerCase()} (${s} de 10). Esa fortaleza es algo sobre lo que podemos construir.`,
+ weak:(p,s)=>`El pilar que más cuidado pide es el ${p.toLowerCase()} (${s} de 10). Ahí es donde me gustaría que empezáramos.`,
+ focusSame:(p)=>`Tú también elegiste el ${p.toLowerCase()} para empezar, lo que me dice que ya lo sientes.`,
+ focusDiff:(p)=>`Elegiste empezar con el ${p.toLowerCase()}, y lo vamos a respetar mientras también le damos atención al otro pilar.`,
+ themes:(t)=>`En tu exploración, algunos temas regresaron una y otra vez: ${t}. Me encantaría platicar sobre lo que significan para ti.`,
+ close:"Con cariño,\nJanderle"}
+};
+
+/* ================= SAMPLE CLIENTS ================= */
+const SEED=[
+ {id:"s1",sample:true,name:"Valeria Gómez",email:"valeria@example.com",lang:"es",date:"2026-12-03",status:"new",
+  a:{free:"El color dorado y el verde oscuro. Las montañas de Utah en invierno, la nieve. Mi abuela cocinando tortillas los domingos, ese olor. Me atraen las mariposas desde niña. Música: boleros, Luis Miguel, y últimamente música clásica para trabajar. Películas de Disney, la Bella y la Bestia. Me encanta organizar y decorar, la estética limpia y elegante. Siento que siempre cuido a todos y me quedo al final. Valoro la familia, la lealtad y la fe. Sueño con tener mi propio negocio de diseño. Patrón: empiezo proyectos con mucha energía y luego me canso. Ansiedad en las noches. Paz cuando estoy en la iglesia o cerca del mar.",
+   s:[8,6,4,3,3,2,7,5],vision:"Me levanto descansada, camino 30 minutos, tengo tiempo para leer y para mi negocio, y no me siento culpable de descansar.",focus:"physical"}},
+ {id:"s2",sample:true,name:"Daniel Ortiz",email:"daniel@example.com",lang:"en",date:"2026-12-01",status:"draft",
+  a:{free:"Black and silver. Wolves, eagles, the ocean at night. Old cars and the sound of an engine. Hip hop and jazz, my dad's records. Movies like Gladiator and Rocky. I love building things with my hands and fixing what is broken. I'm good at leading teams at work but I don't call my friends back. Freedom, discipline and loyalty matter to me. I keep starting the gym and quitting. I want to write a book someday. Memories of soccer with my brothers. I feel lonely on weekends.",
+   s:[5,6,7,7,8,6,3,2],vision:"I see my brothers every week, I'm part of a group again, and I feel like people know the real me.",focus:"social"}},
+ {id:"s3",sample:true,name:"Emily Carter",email:"emily@example.com",lang:"en",date:"2026-11-28",status:"sent",
+  a:{free:"Soft pink, cream and gold. Peonies and gardens. Candles, journals, pearls. Taylor Swift and worship music. Pride and Prejudice. Paris and little cafes. I love reading, writing poetry and teaching kids. I feel peace and gratitude most days. I value kindness, honesty and faith. My dream is to open a small bookshop. Pattern: I say yes to everyone and get tired.",
+   s:[9,8,8,7,5,6,8,8],vision:"My mornings are calm, I exercise three times a week and I finally start writing the bookshop plan.",focus:"physical"}},
+ {id:"s4",sample:true,name:"Sofía Ramírez",email:"sofia@example.com",lang:"es",date:"2026-11-25",status:"new",
+  a:{free:"Rojo, negro. Los leones, el sol, el desierto. Bachata y salsa, bailar me hace sentir libre. Me gusta la moda y el maquillaje. Recuerdos de mi mamá cantando. Siento miedo de no ser suficiente. Valoro la verdad y el respeto. Sueño con viajar a Italia. Siempre me comparo con otras personas.",
+   s:[3,2,5,4,7,5,6,7],vision:"Quiero sentir paz, saber para qué estoy aquí y tener una rutina de oración.",focus:"spiritual"}}
+];
+
+/* ================= HELPERS ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang="en";try{const s=localStorage.getItem("jr-lang");if(s)lang=s}catch(e){}
+const t=k=>T[lang][k]??T.en[k]??k;
+function store(){try{const v=JSON.parse(localStorage.getItem("jr-clients")||"null");if(Array.isArray(v))return v}catch(e){}return SEED.map(c=>JSON.parse(JSON.stringify(c)))}
+let CLIENTS=store();
+function persist(){try{localStorage.setItem("jr-clients",JSON.stringify(CLIENTS))}catch(e){}}
+function scores(c){const s=c.a.s;return{spiritual:(s[0]+s[1])/2,intellectual:(s[2]+s[3])/2,physical:(s[4]+s[5])/2,social:(s[6]+s[7])/2}}
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+function avgScores(){const r={spiritual:0,intellectual:0,physical:0,social:0};CLIENTS.forEach(c=>{const s=scores(c);ORDER.forEach(p=>r[p]+=s[p])});ORDER.forEach(p=>r[p]/=CLIENTS.length||1);return r}
+const pname=(p,l=lang)=>PILLARS[p][l].name;
+
+/* ================= RADAR ================= */
+function radar(sc,{avg=null,size=360,labels=true}={}){
+  const c=size/2,R=size/2-(labels?86:16),ang={spiritual:-90,intellectual:0,physical:90,social:180};
+  const pt=(p,v)=>{const a=ang[p]*Math.PI/180,r=R*v/10;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+  let g="";
+  [2.5,5,7.5,10].forEach(v=>{g+=`<polygon class="ring" points="${ORDER.map(p=>pt(p,v).join(",")).join(" ")}"/>`});
+  ORDER.forEach(p=>{const [x,y]=pt(p,10);g+=`<line class="spoke" x1="${c}" y1="${c}" x2="${x}" y2="${y}"/>`});
+  if(avg)g+=`<polygon class="avg" points="${ORDER.map(p=>pt(p,avg[p]).join(",")).join(" ")}"/>`;
+  g+=`<polygon class="me" points="${ORDER.map(p=>pt(p,sc[p]).join(",")).join(" ")}"/>`;
+  ORDER.forEach(p=>{const [x,y]=pt(p,sc[p]);const tip=`${pname(p)}: ${fmt(sc[p])}/10${avg?` (${S[lang].avg}: ${fmt(avg[p])})`:""}`;
+    g+=`<circle class="pt" cx="${x}" cy="${y}" r="6" fill="${PHEX[p]}"/><circle class="hit" cx="${x}" cy="${y}" r="16" data-tip="${esc(tip)}"/>`});
+  if(labels)ORDER.forEach(p=>{const [x,y]=pt(p,10);const a=ang[p];const dx=a===0?10:a===180?-10:0,dy=a===-90?-14:a===90?24:4;
+    const anchor=a===0?"start":a===180?"end":"middle";
+    g+=`<text class="lbl" x="${x+dx}" y="${y+dy}" text-anchor="${anchor}"><tspan font-weight="700" fill="${PHEX[p]}">${esc(pname(p))}</tspan><tspan x="${x+dx}" dy="15">${fmt(sc[p])} / 10</tspan></text>`});
+  return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(ORDER.map(p=>pname(p)+" "+fmt(sc[p])).join(", "))}">${g}</svg>`;
+}
+
+/* ================= SITE ================= */
+function arc(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+  const [x0,y0]=p(r1,a0),[x1,y1]=p(r1,a1),[x2,y2]=p(r0,a1),[x3,y3]=p(r0,a0);
+  return `M${x0},${y0}A${r1},${r1} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z`}
+/* the altar: a small golden temple in the mist; explored pillars light the crown */
+const visited=new Set();
+function renderAltar(){
+  const X=[70,140,210,280],C={x:110,y:40,w:120,h:49},sw=C.w/4;
+  const colG=(x,i)=>`<g class="a-col" data-p="${ORDER[i]}" tabindex="0" role="button" aria-label="${esc(pname(ORDER[i]))}">
+     <rect class="a-hit" x="${x-34}" y="96" width="68" height="214" fill="transparent"/>
+     <ellipse class="a-glow" cx="${x}" cy="292" rx="44" ry="9" fill="#E2BE6E" filter="url(#ablur)"/>
+     <rect class="a-beam" x="${x-16}" y="110" width="32" height="170" fill="url(#abeam)"/>
+     <g class="a-body">
+       <rect x="${x-25}" y="276" width="50" height="12" rx="1" fill="url(#agold)"/>
+       <rect x="${x-21}" y="268" width="42" height="8" fill="url(#agold)" opacity=".9"/>
+       <rect x="${x-17}" y="134" width="34" height="134" fill="url(#ashaft)"/>
+       ${[-10,-3.5,3.5,10].map(o=>`<line x1="${x+o}" y1="138" x2="${x+o}" y2="264" stroke="#5a4214" stroke-width="1.2" opacity=".5"/>`).join("")}
+       <rect x="${x-21}" y="126" width="42" height="8" fill="url(#agold)" opacity=".9"/>
+       <rect x="${x-26}" y="118" width="52" height="8" rx="1" fill="url(#agold)"/>
+       <text class="a-lbl" x="${x}" y="201" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 ${x} 201)">${esc(pname(ORDER[i])).toUpperCase()}</text>
+     </g>
+   </g>`;
+  $("#altar-svg").innerHTML=`<svg viewBox="0 0 340 330" role="presentation">
+    <defs>
+      <linearGradient id="agold" x1="0" x2="1"><stop offset="0" stop-color="#7a5a1e"/><stop offset=".45" stop-color="#f0d68a"/><stop offset=".6" stop-color="#d4ae58"/><stop offset="1" stop-color="#6e4f17"/></linearGradient>
+      <linearGradient id="ashaft" x1="0" x2="1"><stop offset="0" stop-color="#5e4413"/><stop offset=".35" stop-color="#d9b866"/><stop offset=".55" stop-color="#f3dd98"/><stop offset="1" stop-color="#5a4011"/></linearGradient>
+      <linearGradient id="abeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3dd98" stop-opacity=".0"/><stop offset=".55" stop-color="#f3dd98" stop-opacity=".22"/><stop offset="1" stop-color="#f3dd98" stop-opacity="0"/></linearGradient>
+      <linearGradient id="aglint" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff8e0" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="acrownmask" maskUnits="userSpaceOnUse" x="0" y="0" width="340" height="330"><image href="img/logo-crown.png" x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" preserveAspectRatio="none" style="filter:brightness(3) grayscale(1)"/></mask>
+      <radialGradient id="ahalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3dd98" stop-opacity=".55"/><stop offset="1" stop-color="#f3dd98" stop-opacity="0"/></radialGradient>
+      <filter id="ablur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+      ${[0,1,2,3].map(i=>`<clipPath id="aslice${i}"><rect x="${C.x+i*sw-.4}" y="${C.y-4}" width="${sw+.8}" height="${C.h+8}"/></clipPath>`).join("")}
+    </defs>
+    <ellipse class="a-halo" cx="170" cy="66" rx="100" ry="40" fill="url(#ahalo)"/>
+    <circle class="a-ring" cx="170" cy="66" r="30" fill="none" stroke="#f3dd98" stroke-width="2"/>
+    <g class="a-crown" id="a-crown">${[0,1,2,3].map(i=>`<g class="a-piece" data-i="${i}"><image href="img/logo-crown.png" x="${C.x}" y="${C.y}" width="${C.w}" height="${C.h}" clip-path="url(#aslice${i})" preserveAspectRatio="none"/></g>`).join("")}
+      <rect class="a-glint" x="${C.x-40}" y="${C.y-4}" width="40" height="${C.h+8}" fill="url(#aglint)" mask="url(#acrownmask)"/></g>
+    <g class="a-lintel"><rect x="34" y="100" width="272" height="14" fill="url(#agold)"/><rect x="28" y="92" width="284" height="8" fill="url(#agold)" opacity=".85"/></g>
+    <line x1="18" y1="289" x2="322" y2="289" stroke="#6e5a2c" stroke-width="1"/>
+    ${X.map(colG).join("")}
+  </svg>`;
+  $$("#altar .a-col").forEach(g=>{const go=()=>{crownFlourish();document.getElementById("p-"+g.dataset.p).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})};
+    g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+  updateAltar();
+}
+function crownFlourish(){
+  const al=$("#altar");if(!al||reduce)return;al.classList.remove("tap");void al.offsetWidth;al.classList.add("tap");
+  clearTimeout(crownFlourish.t);crownFlourish.t=setTimeout(()=>al.classList.remove("tap"),1400);
+}
+function updateAltar(){
+  const al=$("#altar");if(!al)return;
+  ORDER.forEach((p,i)=>{const on=visited.has(p);const pc=$(`#altar .a-piece[data-i="${i}"]`);if(pc)pc.classList.toggle("lit",on)});
+  al.classList.toggle("complete",visited.size===4);
+  $("#altar-prog").textContent=visited.size===4?t("alt.done"):t("alt.prog").replace("{n}",visited.size);
+  const cta=$("#altar-cta");cta.textContent=t("alt.cta");cta.hidden=visited.size<4;
+}
+let pio;
+function renderSite(){
+  $("#why-map").innerHTML=ORDER.map(p=>{const m={en:{spiritual:"Favour with God",intellectual:"Wisdom",physical:"Stature",social:"Favour with man"},es:{spiritual:"Gracia para con Dios",intellectual:"Sabiduría",physical:"Edad y estatura",social:"Gracia para con los hombres"}}[lang][p];
+    return `<li><i></i><span><b style="font-weight:500">${esc(pname(p))}</b>: ${esc(m)}</span></li>`}).join("");
+  renderAltar();
+  $("#deep-list").innerHTML=ORDER.map(p=>{const d=PILLARS[p][lang];return `
+  <article class="pillar" id="p-${p}" data-p="${p}" style="--c:var(--gold-deep)" aria-labelledby="h-${p}">
+    <p class="kicker"><i></i>${esc(d.side)}</p>
+    <h3 id="h-${p}">${esc(d.name)}</h3>
+    <p class="lead">${esc(d.lead)}</p>
+    <div class="facts">${d.facts.map(f=>`<div class="fact"><b>${esc(f[0])}</b><p>${esc(f[1])}</p><a href="${f[3]}" target="_blank" rel="noopener">${esc(t("source"))}: ${esc(f[2])}</a></div>`).join("")}</div>
+    <div class="practice"><div><h4>${esc(t("try"))}</h4><p>${esc(d.practice)}</p></div><div><h4>${esc(t("ask"))}</h4><p>${esc(d.ask)}</p></div></div>
+    <div class="explore" aria-label="${esc(t("explore"))}">${d.explore.map(([l,u])=>`<a href="${base+u}">${esc(l)}</a>`).join("")}</div>
+  </article>`}).join("");
+  $("#chain").innerHTML=CHAIN[lang].map(c=>`<article><p class="pair">${c.p.map(p=>esc(pname(p))).join(" + ")}</p><h3>${esc(c.h)}</h3><p>${esc(c.t)}</p><a href="${c.u}" target="_blank" rel="noopener">${esc(c.src)}</a></article>`).join("");
+  $("#cta-wheel").outerHTML=`<div id="cta-wheel" style="max-width:380px;margin-inline:auto;width:100%">${radar({spiritual:7,intellectual:5.5,physical:3.5,social:8},{size:340})}</div>`;
+  if(pio)pio.disconnect();
+  pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const p=e.target.dataset.p;$("#altar").dataset.on=p;if(!visited.has(p)){visited.add(p);updateAltar()}}}),{rootMargin:"-40% 0px -45% 0px"});
+  $$(".pillar").forEach(el=>pio.observe(el));
+  if(typeof tagDynamic==="function"&&typeof mio!=="undefined"){tagDynamic();motionReady=true}
+}
+
+/* ================= ASSESSMENT ================= */
+let A=(()=>{try{return JSON.parse(localStorage.getItem("jr-draft"))||null}catch(e){return null}})()||{step:0,free:"",s:Array(8).fill(null),vision:"",focus:"",name:"",email:"",phone:"",consent:false,t0:null,secs:0};
+const saveA=()=>{try{localStorage.setItem("jr-draft",JSON.stringify(A))}catch(e){}};
+let freeTimer;
+function renderAssess(){
+  const q=Q[lang],w=$("#qwrap"),st=A.step;clearInterval(freeTimer);
+  const prog=st>=1&&st<=10?`<div class="progress" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i+1<st?"done":i+1===st?"now":""}"></i>`).join("")}</div>`:"";
+  const nav=(nextLabel=q.next,hint="")=>`<div class="qnav"><button class="btn line" type="button" data-act="back">${esc(q.back)}</button><span class="hint">${hint}</span><button class="btn dark" type="button" data-act="next">${esc(nextLabel)}</button></div>`;
+  let h="";
+  if(st===0){h=`<div class="intro-card qstep"><h1>${esc(q.introH)}</h1><p>${esc(q.introP)}</p><ul>${q.introL.map(l=>`<li>${esc(l)}</li>`).join("")}</ul><div class="actions"><button class="btn dark" type="button" data-act="next">${esc(q.start)}</button></div></div>`}
+  else if(st===1){h=`${prog}<div class="qstep"><p class="qnum">1 ${q.of} 10</p><h2 id="qh">${esc(q.freeH)}</h2><p class="help">${esc(q.freeP)}</p>
+    <div class="tags-hint" aria-hidden="true">${q.freeTags.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <textarea class="free" id="free" aria-labelledby="qh">${esc(A.free)}</textarea>
+    <div class="free-meta"><span id="wc"></span><span id="tm"></span></div>${nav(q.next)}</div>`}
+  else if(st>=2&&st<=9){const [p,txt,lo,hi]=q.scale[st-2],v=A.s[st-2];
+    h=`${prog}<div class="qstep" style="--c:${PHEX[p]}"><p class="qnum"><i style="background:${PHEX[p]}"></i>${st} ${q.of} 10 &nbsp; ${esc(pname(p))}</p><h2 id="qh">${esc(txt)}</h2>
+    <div class="scale" role="radiogroup" aria-labelledby="qh">${Array.from({length:10},(_,i)=>`<label><input type="radio" name="sc" value="${i+1}" ${v===i+1?"checked":""} aria-label="${i+1}"><span>${i+1}</span></label>`).join("")}</div>
+    <div class="anchors"><span>1 = ${esc(lo)}</span><span>10 = ${esc(hi)}</span></div><p class="err" id="err" role="alert"></p>${nav(q.next)}</div>`}
+  else if(st===10){h=`${prog}<div class="qstep"><p class="qnum">10 ${q.of} 10</p><h2 id="qh">${esc(q.visionH)}</h2><p class="help">${esc(q.visionP)}</p>
+    <textarea class="free short" id="vision" aria-labelledby="qh">${esc(A.vision)}</textarea>
+    <p class="qnum" style="margin-top:1.6rem" id="fh">${esc(q.focus)}</p>
+    <div class="focus-pick" role="radiogroup" aria-labelledby="fh">${ORDER.map(p=>`<label style="--c:${PHEX[p]}"><input type="radio" name="focus" value="${p}" ${A.focus===p?"checked":""}><span><i></i>${esc(pname(p))}</span></label>`).join("")}</div>${nav(q.next)}</div>`}
+  else if(st===11){h=`<div class="qstep"><h2>${esc(q.contactH)}</h2><div class="fields">
+    <label>${esc(q.name)}<input type="text" id="f-name" autocomplete="name" value="${esc(A.name)}"></label>
+    <label>${esc(q.email)}<input type="email" id="f-email" autocomplete="email" value="${esc(A.email)}"></label>
+    <label>${esc(q.phone)}<input type="tel" id="f-phone" autocomplete="tel" value="${esc(A.phone)}"></label>
+    <label class="check"><input type="checkbox" id="f-consent" ${A.consent?"checked":""}><span>${esc(q.consent)}</span></label></div>
+    <p class="err" id="err" role="alert"></p>${nav(q.finish)}</div>`}
+  else{const c=CLIENTS.find(x=>x.id===A.lastId);h=`<div class="intro-card done-card qstep"><h1>${esc(q.doneH)}</h1><p>${esc(q.doneP)}</p><div class="mini">${c?radar(scores(c),{size:320}):""}</div>
+    <div class="actions"><a class="btn dark" href="#">${esc(q.home)}</a><a class="btn line" href="#studio/${c?c.id:""}">${esc(q.doneDemo)}</a></div></div>`}
+  w.innerHTML=h;
+  const f=$("#free");
+  if(f){const upd=()=>{const n=(f.value.trim().match(/\S+/g)||[]).length;$("#wc").textContent=`${n} ${q.words}`;$("#tm").textContent=`${Math.floor(A.secs/60)} ${q.minutes}`};
+    upd();f.addEventListener("input",()=>{A.free=f.value;if(!A.t0)A.t0=Date.now();saveA();upd()});
+    freeTimer=setInterval(()=>{if(document.activeElement===f){A.secs++;if(A.secs%30===0)saveA();upd()}},1000);
+    if(!f.value)f.focus({preventScroll:true});}
+  const v=$("#vision");if(v)v.addEventListener("input",()=>{A.vision=v.value;saveA()});
+  $$('input[name="sc"]').forEach(r=>r.addEventListener("change",()=>{A.s[st-2]=+r.value;saveA();$("#err").textContent="";setTimeout(()=>{if(A.step===st){A.step++;saveA();renderAssess()}},reduce?0:260)}));
+  $$('input[name="focus"]').forEach(r=>r.addEventListener("change",()=>{A.focus=r.value;saveA()}));
+  ["name","email","phone"].forEach(k=>{const i=$("#f-"+k);if(i)i.addEventListener("input",()=>{A[k]=i.value;saveA()})});
+  const cc=$("#f-consent");if(cc)cc.addEventListener("change",()=>{A.consent=cc.checked;saveA()});
+  $$("[data-act]",w).forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.act==="back"){A.step=Math.max(0,A.step-1);saveA();renderAssess();return}
+    if(st>=2&&st<=9&&A.s[st-2]==null){$("#err").textContent=q.pick;return}
+    if(st===11){const ok=A.name.trim()&&/^\S+@\S+\.\S+$/.test(A.email)&&A.consent;if(!ok){$("#err").textContent=q.errContact;return}
+      const id="c"+Date.now().toString(36);
+      CLIENTS.unshift({id,sample:false,name:A.name.trim(),email:A.email.trim(),phone:A.phone.trim(),lang,date:new Date().toISOString().slice(0,10),status:"new",a:{free:A.free,s:A.s.slice(),vision:A.vision,focus:A.focus||"spiritual"}});
+      persist();A={step:12,free:"",s:Array(8).fill(null),vision:"",focus:"",name:"",email:"",phone:"",consent:false,t0:null,secs:0,lastId:id};saveA();renderAssess();scrollTo({top:0,behavior:"instant"});return}
+    A.step++;saveA();renderAssess();scrollTo({top:0,behavior:"instant"});
+  }));
+  if(st===12){/* reset for next person but keep done view */A.step=12}
+}
+
+/* ================= ANALYSIS ================= */
+const THEME_SETS=Object.fromEntries(Object.entries(THEMES).map(([k,v])=>[k,new Set(v.split(" "))]));
+function analyze(text){
+  const words=(norm(text).match(/[a-zñ]+/g)||[]);const found={};const freq={};
+  words.forEach(w=>{for(const k in THEME_SETS){if(THEME_SETS[k].has(w)){(found[k]=found[k]||new Map()).set(w,(found[k].get(w)||0)+1)}}
+    if(w.length>3&&!STOP.has(w))freq[w]=(freq[w]||0)+1});
+  const top=Object.entries(freq).filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  return{found,top};
+}
+function highlight(text,found){
+  const all=new Set();Object.values(found).forEach(m=>m.forEach((_,w)=>all.add(w)));
+  return esc(text).replace(/[A-Za-zÀ-ÿñÑ]+/g,w=>all.has(norm(w))?`<mark>${w}</mark>`:w);
+}
+function makeDraft(c,l=c.lang){
+  const D=DRAFT[l],sc=scores(c),sorted=[...ORDER].sort((a,b)=>sc[b]-sc[a]),hi=sorted[0],lo=sorted[3];
+  const band=v=>v<=4.5?"low":v<8?"mid":"high";
+  const first=c.name.split(" ")[0];
+  const {found}=analyze(c.a.free);
+  const words=[];Object.values(found).forEach(m=>[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,1).forEach(([w])=>words.push(w)));
+  let sum=[D.open(first),"",D.strong(pname(hi,l),fmt(sc[hi]))+" "+D.weak(pname(lo,l),fmt(sc[lo]))+(c.a.focus?" "+(c.a.focus===lo?D.focusSame(pname(lo,l)):D.focusDiff(pname(c.a.focus,l))):""),
+    words.length?"\n"+D.themes(words.slice(0,5).join(", ")):"","",D.close].filter(x=>x!==null).join("\n").replace(/\n{3,}/g,"\n\n");
+  const out={summary:sum};ORDER.forEach(p=>out[p]=D[p][band(sc[p])]);return out;
+}
+
+/* ================= STUDIO ================= */
+let sel="overview";
+function renderStudio(){
+  const L=S[lang];
+  $("#side").innerHTML=`<button class="ov" type="button" data-id="overview" aria-current="${sel==="overview"}">${esc(L.overview)}</button><h2>${esc(L.clients)} (${CLIENTS.length})</h2>`+
+    CLIENTS.map(c=>{const sc=scores(c);return `<button class="item" type="button" data-id="${c.id}" aria-current="${sel===c.id}">
+      <div style="width:40px">${radar(sc,{size:80,labels:false})}</div>
+      <div><div class="nm">${esc(c.name)}</div><div class="dt">${esc(c.date)}${c.sample?` · ${esc(L.sample)}`:""}</div></div>
+      <span class="status ${c.status}">${esc(L.status[c.status])}</span></button>`}).join("");
+  $$("#side [data-id]").forEach(b=>b.addEventListener("click",()=>{sel=b.dataset.id;history.replaceState(null,"",sel==="overview"?"#studio":"#studio/"+sel);renderStudio()}));
+  const m=$("#studio-main");
+  if(sel==="overview"||!CLIENTS.find(c=>c.id===sel)){sel="overview";m.innerHTML=overviewHTML();}
+  else m.innerHTML=clientHTML(CLIENTS.find(c=>c.id===sel));
+  bindStudio();
+}
+function barRow(label,v,col,tip,w="140px"){return `<div class="bar-row"><span class="q">${esc(label)}</span><span class="bar-track" data-tip="${esc(tip)}"><span class="bar-fill" style="width:${v*10}%;--c:${col}"></span></span><b>${fmt(v)}</b></div>`}
+function overviewHTML(){
+  const L=S[lang],av=avgScores(),low={spiritual:0,intellectual:0,physical:0,social:0};
+  CLIENTS.forEach(c=>{const s=scores(c);low[[...ORDER].sort((a,b)=>s[a]-s[b])[0]]++});
+  const bal=ORDER.reduce((a,p)=>a+av[p],0)/4,cnt={new:0,draft:0,sent:0};CLIENTS.forEach(c=>cnt[c.status]++);
+  return `<div class="card"><div class="client-head"><div><h2>${esc(L.ovH)}</h2><p class="sub">${CLIENTS.length} ${esc(L.total.toLowerCase())}</p></div></div></div>
+  <div class="kpis"><div class="kpi"><b>${CLIENTS.length}</b><span>${esc(L.total)}</span></div><div class="kpi"><b>${cnt.new}</b><span>${esc(L.status.new)}</span></div><div class="kpi"><b>${cnt.draft}</b><span>${esc(L.status.draft)}</span></div><div class="kpi"><b>${fmt(Math.round(bal*10)/10)}</b><span>${esc(L.balance)} (${esc(L.avg.toLowerCase())})</span></div></div>
+  <div class="grid2"><div class="card"><h3>${esc(L.avgP)}</h3>${radar(av,{size:360})}</div>
+  <div class="card"><h3>${esc(L.avgP)}</h3><div class="bars ovbars">${ORDER.map(p=>barRow(pname(p),Math.round(av[p]*10)/10,PHEX[p],`${pname(p)}: ${fmt(Math.round(av[p]*10)/10)}/10`)).join("")}</div>
+  <h3 style="margin-top:2rem">${esc(L.lowest)}</h3><div class="bars ovbars">${ORDER.map(p=>`<div class="bar-row"><span class="q">${esc(pname(p))}</span><span class="bar-track" data-tip="${esc(pname(p))}: ${low[p]}"><span class="bar-fill" style="width:${CLIENTS.length?low[p]/CLIENTS.length*100:0}%;--c:${PHEX[p]}"></span></span><b>${low[p]}</b></div>`).join("")}</div></div></div>`;
+}
+function clientHTML(c){
+  const L=S[lang],q=Q[lang],sc=scores(c),av=avgScores(),sorted=[...ORDER].sort((a,b)=>sc[b]-sc[a]);
+  const bal=ORDER.reduce((a,p)=>a+sc[p],0)/4,gap=sc[sorted[0]]-sc[sorted[3]];
+  const {found,top}=analyze(c.a.free);
+  const d=c.draft||makeDraft(c);
+  return `<div class="card"><div class="client-head"><div><h2>${esc(c.name)}</h2><p class="sub">${esc(L.submitted)} ${esc(c.date)} &nbsp; ${esc(c.email)}${c.sample?` &nbsp; (${esc(L.sample)})`:""}</p></div><span class="status ${c.status}">${esc(L.status[c.status])}</span></div></div>
+  <div class="kpis"><div class="kpi"><b>${fmt(Math.round(bal*10)/10)}</b><span>${esc(L.balance)}, ${esc(L.of10)}</span></div>
+    <div class="kpi"><b style="color:${PHEX[sorted[0]]}">${esc(pname(sorted[0]))}</b><span>${esc(L.strong)}, ${fmt(sc[sorted[0]])}</span></div>
+    <div class="kpi"><b style="color:${PHEX[sorted[3]]}">${esc(pname(sorted[3]))}</b><span>${esc(L.weak)}, ${fmt(sc[sorted[3]])}</span></div>
+    <div class="kpi"><b>${fmt(gap)}</b><span>${esc(L.gap)}</span></div></div>
+  <div class="grid2">
+    <div class="card"><h3>${esc(L.wheel)}<small>${esc(L.vsAvg)}</small></h3>${radar(sc,{avg:av,size:380})}
+      <div class="legend"><span><i class="sw"></i>${esc(L.client)}</span><span><i class="sw d"></i>${esc(L.avg)}</span></div></div>
+    <div class="card"><h3>${esc(L.answers)}</h3><div class="bars">${ORDER.map((p,i)=>`<div class="bar-group"><i style="background:${PHEX[p]}"></i>${esc(pname(p))}</div>`+
+      [0,1].map(j=>{const k=i*2+j,v=c.a.s[k],qq=q.scale[k][1];return barRow(qq,v,PHEX[p],`${v}/10`)}).join("")).join("")}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>${esc(L.explore)}</h3><div class="raw">${highlight(c.a.free||"",found)||"<span class='empty'>-</span>"}</div></div>
+    <div class="card"><h3>${esc(L.themes)}</h3>${Object.keys(THEMES).filter(k=>found[k]).map(k=>`<div class="theme-group"><h4>${esc(L.cats[k])}</h4><div>${[...found[k].entries()].map(([w,n])=>`<span>${esc(w)}${n>1?" ×"+n:""}</span>`).join("")}</div></div>`).join("")||`<p class="empty">${esc(L.none)}</p>`}
+      ${top.length?`<h3 style="margin-top:1.4rem">${esc(L.words)}</h3><div class="themes">${top.map(([w,n])=>`<span class="theme">${esc(w)}<b>${n}</b></span>`).join("")}</div>`:""}
+      <h3 style="margin-top:1.4rem">${esc(L.vision)}</h3><p style="font-size:.92rem;color:#333">${esc(c.a.vision||"-")}</p>
+      <p style="font-size:.85rem;color:#555">${esc(L.focus)}: <b style="color:${PHEX[c.a.focus]||"#333"}">${esc(c.a.focus?pname(c.a.focus):"-")}</b></p></div>
+  </div>
+  <div class="card"><h3>${esc(L.draftH)}</h3><p class="sub" style="font-size:.85rem;color:#666;margin-top:-.5rem">${esc(L.draftNote)}</p>
+    <div class="editor" id="editor" data-id="${c.id}">
+      <label><span class="lab">${esc(L.summary)}</span><textarea data-k="summary" style="min-height:220px">${esc(d.summary)}</textarea></label>
+      ${ORDER.map(p=>`<label><span class="lab"><i style="background:${PHEX[p]}"></i>${esc(pname(p))} (${fmt(sc[p])}/10)</span><textarea data-k="${p}">${esc(d[p])}</textarea></label>`).join("")}
+      <div class="actions"><button class="btn line" type="button" data-do="rebuild">${esc(L.rebuild)}</button><button class="btn line" type="button" data-do="save">${esc(L.save)}</button><button class="btn dark" type="button" data-do="send">${esc(L.send)}</button></div>
+      <p class="saved" id="saved" role="status"></p>
+    </div></div>`;
+}
+function bindStudio(){
+  const ed=$("#editor");if(!ed)return;const c=CLIENTS.find(x=>x.id===ed.dataset.id);
+  const read=()=>{const o={};$$("textarea",ed).forEach(x=>o[x.dataset.k]=x.value);return o};
+  $$("[data-do]",ed).forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.do==="rebuild"){const d=makeDraft(c);$$("textarea",ed).forEach(x=>x.value=d[x.dataset.k]);return}
+    c.draft=read();if(b.dataset.do==="save"){if(c.status==="new")c.status="draft";persist();$("#saved").textContent=S[lang].saved;renderStudioSide();return}
+    c.status="sent";persist();location.hash="#report/"+c.id;
+  }));
+}
+function renderStudioSide(){const keep=sel;renderStudio();sel=keep;$("#saved")&&($("#saved").textContent=S[lang].saved)}
+
+/* ================= REPORT ================= */
+function renderReport(id){
+  const c=CLIENTS.find(x=>x.id===id),r=$("#report");if(!c){r.innerHTML="<p class='empty'>-</p>";return}
+  const l=c.lang,sc=scores(c),d=c.draft||makeDraft(c),D=DRAFT[l];
+  const band=v=>v<=4.5?"low":v<8?"mid":"high";
+  r.innerHTML=`<div class="r-head"><img src="img/logo-full.png" alt="Janderle Reyes, Inner and Outer Balance"><h1>${l==="es"?"Tu evaluación de balance":"Your balance assessment"}</h1><p style="margin:0;color:#bbb">${esc(c.name)}, ${esc(c.date)}</p></div>
+  <div class="r-body"><div style="max-width:420px;margin:0 auto 1.6rem">${radar(sc,{size:380})}</div>
+  <p class="r-sum">${esc(d.summary)}</p>
+  ${ORDER.map(p=>`<div class="r-pillar"><h3><i style="background:${PHEX[p]}"></i>${esc(pname(p,l))}<small>${fmt(sc[p])} / 10, ${esc(D.band[band(sc[p])])}</small></h3><p>${esc(d[p])}</p></div>`).join("")}
+  <div class="actions"><a class="btn dark" href="${BOOK}">${l==="es"?"Agenda una sesión con Janderle":"Book a session with Janderle"}</a></div>
+  <p class="disclaimer">${l==="es"?"Esta evaluación es una guía de bienestar general y no sustituye el consejo médico o psicológico profesional.":"This assessment is general wellness guidance and does not replace professional medical or psychological advice."}</p></div>`;
+}
+
+/* ================= ROUTER + LANG ================= */
+function route(){
+  const h=location.hash;let v="site";
+  if(h==="#assessment")v="assess";else if(h.startsWith("#studio"))v="studio";else if(h.startsWith("#report/"))v="report";
+  const prev=document.body.dataset.active;document.body.dataset.active=v;
+  if(v==="assess"){if(A.step===12&&prev!=="assess"){A.step=0;saveA()}renderAssess();if(prev!=="assess")scrollTo({top:0,behavior:"instant"})}
+  if(v==="studio"){const id=h.split("/")[1];sel=id||"overview";renderStudio();if(prev!=="studio")scrollTo({top:0,behavior:"instant"})}
+  if(v==="report"){renderReport(h.split("/")[1]);scrollTo({top:0,behavior:"instant"})}
+  if(v==="site"&&prev&&prev!=="site"){document.body.classList.remove("intro-on");document.body.classList.add("ready");$("#intro").classList.add("done");if(!h||h==="#")scrollTo({top:0,behavior:"instant"})}
+}
+addEventListener("hashchange",route);
+
+function applyLang(l){
+  lang=l;document.documentElement.lang=l;
+  $$("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n];if(v)el.textContent=v});
+  $$("[data-i18n-html]").forEach(el=>{const v=T[l][el.dataset.i18nHtml];if(v)el.innerHTML=v});
+  $$(".lang").forEach(g=>{g.dataset.active=l;$$("button",g).forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l))});
+  $("#skip").textContent=l==="es"?"Saltar":"Skip";
+  try{localStorage.setItem("jr-lang",l)}catch(e){}
+  renderSite();
+  const v=document.body.dataset.active;if(v==="assess")renderAssess();if(v==="studio")renderStudio();if(v==="report")renderReport(location.hash.split("/")[1]);
+}
+function setLang(l){if(l===lang)return;if(document.startViewTransition&&!reduce)document.startViewTransition(()=>applyLang(l));else applyLang(l)}
+$$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+
+/* tooltip */
+const tip=$("#tip");
+document.addEventListener("pointerover",e=>{const el=e.target.closest("[data-tip]");if(!el){tip.classList.remove("on");return}tip.textContent=el.dataset.tip;tip.classList.add("on")});
+document.addEventListener("pointermove",e=>{if(tip.classList.contains("on")){tip.style.left=Math.min(e.clientX+14,innerWidth-250)+"px";tip.style.top=(e.clientY+14)+"px"}});
+
+/* header + parallax */
+const bar=$("#top"),par=$("#parallax"),reg=$("#registry");let ticking=false;
+function onScroll(){bar.classList.toggle("solid",scrollY>40);
+  if(!reduce&&document.body.dataset.active==="site"){const r=reg.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(r.top+r.height/2-innerHeight/2)/innerHeight;par.style.transform=`translate3d(0,${p*-40}px,0)`}}ticking=false}
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+/* ================= MOTION SYSTEM ================= */
+const loaded=img=>img.complete&&img.naturalWidth?Promise.resolve():new Promise(r=>{img.addEventListener("load",r,{once:true});img.addEventListener("error",r,{once:true})}).then(()=>img.decode?img.decode().catch(()=>{}):0);
+function countUp(b){
+  const m=b.textContent.match(/^(~?)(\d+(?:\.\d+)?)(.*)$/);if(!m||/[–→]/.test(b.textContent)||reduce)return;
+  const [,pre,num,post]=m,end=parseFloat(num),dec=(num.split(".")[1]||"").length,t0=performance.now(),dur=1100;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=pre+(end*e).toFixed(dec)+post;if(k<1)requestAnimationFrame(step)};
+  b.textContent=pre+(0).toFixed(dec)+post;requestAnimationFrame(step);
+}
+/* observe each animated element's parent: an element hidden by clip-path never counts as visible */
+function play(el){
+  if(el.classList.contains("altar")||el.classList.contains("radar")){el.classList.remove("pre");return}
+  const img=el.tagName==="IMG"?el:el.querySelector("img");
+  (el.classList.contains("reveal")&&img?loaded(img):Promise.resolve()).then(()=>{el.classList.add("in");const b=el.classList.contains("fact")&&el.querySelector("b");if(b)setTimeout(()=>countUp(b),(+el.style.getPropertyValue("--d")||0))});
+}
+const watch=new Map();
+const mio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;const kids=watch.get(e.target)||[];watch.delete(e.target);mio.unobserve(e.target);kids.forEach(play);
+}),{rootMargin:"0px 0px -10% 0px",threshold:0});
+function watchEl(el){const host=el.parentElement;if(!watch.has(host)){watch.set(host,[]);mio.observe(host)}const k=watch.get(host);if(!k.includes(el))k.push(el)}
+function tag(sel,cls,step=0,base=0){$$(sel).forEach((el,i)=>{el.classList.add(cls);el.style.setProperty("--d",base+i*step)})}
+function tagStatic(){
+  tag(".why .verse","wipe");tag(".why .body > *","rise",110,150);tag(".wheel-note","rise",0,300);
+  tag("#links-h","wipe");tag(".chain article","rise",120,100);
+  tag(".cta-band h2","wipe");tag(".cta-band .wrap > div > p, .cta-band .actions","rise",100,200);
+  tag(".oil .eyebrow-c, .oil h2, .oil .sub, .oil .price-row, .oil .uses, .oil .actions, .oil .review","rise",70,250);
+  tag(".bottle .main","reveal");tag(".bottle .inset","reveal",0,350);
+  tag(".feed-head","rise");tag(".strip a","reveal",90,100);
+  tag(".registry h2","wipe");tag(".registry .wrap > div","rise",0,200);
+}
+let motionReady=false;
+function tagDynamic(){
+  $$(".pillar").forEach(pl=>{tag(`#${pl.id} .kicker, #${pl.id} h3, #${pl.id} .lead`,"rise",90);tag(`#${pl.id} .fact`,"rise",120,250);tag(`#${pl.id} .practice, #${pl.id} .explore`,"rise",100,450)});
+  tag(".chain article","rise",120,100);
+  const w=$("#altar"),r=$("#cta-wheel .radar");
+  if(!motionReady){w.classList.add("pre");r&&r.classList.add("pre")}
+  observeAll(!motionReady);
+}
+function observeAll(animate){
+  $$(".rise:not(.in),.wipe:not(.in),.reveal:not(.in),.altar.pre,.radar.pre").forEach(el=>{
+    if(!animate&&el.closest("#deep-list,#chain,#cta-wheel")){el.classList.add("in");el.classList.remove("pre");return}
+    watchEl(el)});
+}
+tagStatic();
+const mb=$(".menu-btn"),links=$("#links");
+mb.addEventListener("click",()=>{const o=links.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
+$("#yr").textContent=new Date().getFullYear();
+applyLang(lang);
+route();
+
+/* ---------- intro: four pillars rise, each one lifts a piece of the crown, the crown flies to the header ---------- */
+const intro=document.getElementById("intro"),temple=document.getElementById("temple"),skip=document.getElementById("skip");
+const CX=[150,250,350,450],CROWN={x:234,y:62,w:132,h:54};
+function buildTemple(){
+  const names=ORDER.map(p=>pname(p)),sw=CROWN.w/4;
+  const col=(x,i)=>{const d=.18+i*.12;return `
+   <g class="t-col" style="animation-delay:${d}s">
+     <rect x="${x-30}" y="316" width="60" height="14" rx="1" fill="url(#tgold)"/>
+     <rect x="${x-25}" y="306" width="50" height="10" fill="url(#tgold)" opacity=".9"/>
+     <rect x="${x-20}" y="166" width="40" height="140" fill="url(#tshaft)"/>
+     ${[-12,-4,4,12].map(o=>`<line x1="${x+o}" y1="170" x2="${x+o}" y2="302" stroke="#5a4214" stroke-width="1.4" opacity=".55"/>`).join("")}
+     <rect x="${x-25}" y="156" width="50" height="10" fill="url(#tgold)" opacity=".9"/>
+     <rect x="${x-31}" y="146" width="62" height="10" rx="1" fill="url(#tgold)"/>
+   </g>`};
+  const glow=(x,i)=>{const d=.18+i*.12;return `<ellipse class="t-glow" style="animation-delay:${d+.45}s" cx="${x}" cy="333" rx="46" ry="7" fill="#E2BE6E" filter="url(#tblur)"/>
+   <text class="t-lbl" style="animation-delay:${d+.4}s" x="${x}" y="360" text-anchor="middle">${esc(names[i]).toUpperCase()}</text><line class="t-tick" style="animation-delay:${d+.5}s" x1="${x-10}" y1="370" x2="${x+10}" y2="370"/>`};
+  /* each pillar: a beam of its color rises from the capital to its slice of the crown, then the slice flies in */
+  const piece=(x,i)=>{const sx=CROWN.x+i*sw,sc=sx+sw/2,cxm=CROWN.x+CROWN.w/2,cym=CROWN.y+CROWN.h/2;
+    const dx=x-cxm-(sc-cxm)*.3,dy=146-cym+8,d=1.5+i*.14,len=Math.hypot(sc-x,(CROWN.y+CROWN.h*.6)-140)|0;
+    return `
+    <line class="t-beam" style="animation-delay:${d}s;--len:${len}" x1="${x}" y1="140" x2="${sc}" y2="${CROWN.y+CROWN.h*.6}" stroke="#E9C77B" stroke-width="3" stroke-linecap="round" filter="url(#tblur2)"/>
+    <line class="t-beam core" style="animation-delay:${d}s;--len:${len}" x1="${x}" y1="140" x2="${sc}" y2="${CROWN.y+CROWN.h*.6}" stroke="#fff6d8" stroke-width="1.2" stroke-linecap="round"/>
+    <circle class="t-spark" style="animation-delay:${d}s;offset-path:path('M${x},140 L${sc},${CROWN.y+CROWN.h*.6}')" r="3.2" fill="#fff6d8"/>
+    <g class="t-piece" style="animation-delay:${d+.18}s;--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px">
+      <image href="img/logo-crown.png" x="${CROWN.x}" y="${CROWN.y}" width="${CROWN.w}" height="${CROWN.h}" clip-path="url(#tslice${i})" preserveAspectRatio="none"/>
+    </g>`};
+  temple.innerHTML=`<svg viewBox="0 0 600 420" role="presentation">
+   <defs>
+     <linearGradient id="tgold" x1="0" x2="1"><stop offset="0" stop-color="#7a5a1e"/><stop offset=".45" stop-color="#f0d68a"/><stop offset=".6" stop-color="#d4ae58"/><stop offset="1" stop-color="#6e4f17"/></linearGradient>
+     <linearGradient id="tshaft" x1="0" x2="1"><stop offset="0" stop-color="#5e4413"/><stop offset=".35" stop-color="#d9b866"/><stop offset=".55" stop-color="#f3dd98"/><stop offset="1" stop-color="#5a4011"/></linearGradient>
+     <linearGradient id="tsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+     <radialGradient id="tdoor" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#f3dd98" stop-opacity=".55"/><stop offset="1" stop-color="#f3dd98" stop-opacity="0"/></radialGradient>
+     <radialGradient id="thalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3dd98" stop-opacity=".6"/><stop offset="1" stop-color="#f3dd98" stop-opacity="0"/></radialGradient>
+     <filter id="tblur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+     <filter id="tblur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+     ${[0,1,2,3].map(i=>`<clipPath id="tslice${i}"><rect x="${CROWN.x+i*sw-.4}" y="${CROWN.y-4}" width="${sw+.8}" height="${CROWN.h+8}"/></clipPath>`).join("")}
+     <clipPath id="tground"><rect x="0" y="0" width="600" height="331"/></clipPath>
+     <mask id="tcrownmask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="420"><image href="img/logo-crown.png" x="${CROWN.x}" y="${CROWN.y}" width="${CROWN.w}" height="${CROWN.h}" preserveAspectRatio="none" style="filter:brightness(3) grayscale(1)"/></mask>
+   </defs>
+   <g class="t-stage">
+     <rect class="t-door" x="280" y="152" width="40" height="178" fill="url(#tdoor)"/>
+     <line class="t-floor" x1="40" y1="331" x2="560" y2="331"/>
+     <g clip-path="url(#tground)">${CX.map(col).join("")}</g>
+     ${CX.map(glow).join("")}
+     <g class="t-lintel"><rect x="104" y="128" width="392" height="18" fill="url(#tgold)"/><rect x="96" y="118" width="408" height="10" fill="url(#tgold)" opacity=".85"/></g>
+     <text class="t-word" x="300" y="398" text-anchor="middle">${lang==="es"?"BALANCE INTERIOR Y EXTERIOR":"INNER &amp; OUTER BALANCE"}</text>
+   </g>
+   <ellipse class="t-halo" cx="${CROWN.x+CROWN.w/2}" cy="${CROWN.y+CROWN.h/2+4}" rx="110" ry="46" fill="url(#thalo)"/>
+   ${CX.map(piece).join("")}
+   <g mask="url(#tcrownmask)"><rect class="t-shine" x="${CROWN.x-60}" y="${CROWN.y-6}" width="60" height="${CROWN.h+12}" fill="url(#tsh)" /></g>
+   <rect id="t-crownbox" x="${CROWN.x}" y="${CROWN.y}" width="${CROWN.w}" height="${CROWN.h}" fill="none"/>
+  </svg>`;
+}
+let finished=false,timer;
+function reveal(){document.body.classList.remove("intro-on");document.body.classList.add("ready");intro.classList.add("done")}
+function enter(){
+  if(finished)return;finished=true;clearTimeout(timer);
+  temple.classList.add("fin");
+  const from=document.getElementById("t-crownbox").getBoundingClientRect();
+  const target=document.getElementById("b-crown").getBoundingClientRect();
+  /* a real image takes over from the svg crown so it can travel outside the intro */
+  const fly=document.createElement("img");fly.src="img/logo-crown.png";fly.alt="";fly.className="crown-fly";
+  Object.assign(fly.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px"});
+  document.body.appendChild(fly);
+  intro.classList.add("leaving");
+  const s=target.height/from.height,dx=target.left-from.left,dy=target.top-from.top;
+  const anim=fly.animate([
+    {transform:"translate(0,0) scale(1)",filter:"drop-shadow(0 0 18px rgba(243,221,152,.55)) brightness(1.15)"},
+    {transform:`translate(${dx*.35}px,${dy*.18-40}px) scale(${(1+s)/1.6})`,filter:"drop-shadow(0 0 12px rgba(243,221,152,.4)) brightness(1.1)",offset:.4},
+    {transform:`translate(${dx}px,${dy}px) scale(${s})`,filter:"drop-shadow(0 0 0 rgba(243,221,152,0)) brightness(1)"}],
+    {duration:1250,delay:280,easing:"cubic-bezier(.65,0,.25,1)",fill:"forwards"});
+  fly.style.transformOrigin="0 0";
+  setTimeout(()=>document.body.classList.add("ready"),520);
+  anim.onfinish=()=>{document.body.classList.remove("intro-on");intro.classList.add("done");
+    requestAnimationFrame(()=>fly.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}).onfinish=()=>fly.remove())};
+}
+let seen=false;try{seen=sessionStorage.getItem("jr-intro")==="1"}catch(e){}
+if(reduce||seen||document.body.dataset.active!=="site"){reveal()}else{
+  try{sessionStorage.setItem("jr-intro","1")}catch(e){}
+  buildTemple();
+  const img=new Image();img.src="img/logo-crown.png";
+  timer=setTimeout(enter,3250);
+  skip.addEventListener("click",enter);
+  intro.addEventListener("click",enter);
+  addEventListener("keydown",e=>{if(!finished&&(e.key==="Escape"||e.key==="Enter"||e.key===" "))enter()},{once:true});
+}
+
+</script>
+</body>
+</html>
