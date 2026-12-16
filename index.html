@@ -1038,6 +1038,37 @@ textarea.short{min-height:150px}
 .sd-steps .btn[disabled]{opacity:.45;cursor:default}
 .sd-demo{font-size:.74rem;color:#7a756c;margin:0;line-height:1.45}
 @media (max-width:600px){.sd-steps li{grid-template-columns:1.8rem 1fr}.sd-steps li>:last-child{grid-column:1/-1}.sd-acts{justify-content:stretch}.sd-acts .btn{flex:1;justify-content:center}}
+/* ================= LITTLE JAN ================= */
+.lj{background:linear-gradient(180deg,#1A1714 0,#14110F 100%);color:#F3EEE4;border-color:#2C2620;position:relative;overflow:hidden}
+.lj::before{content:"";position:absolute;inset:-40% -10% auto auto;width:360px;height:360px;background:radial-gradient(circle,rgba(201,162,75,.18),transparent 65%);pointer-events:none}
+.lj-head{display:flex;gap:.9rem;align-items:center;position:relative}
+.lj-head img{width:64px;height:64px;border-radius:50%;flex:none;animation:ljFloat 5s ease-in-out infinite}
+@keyframes ljFloat{50%{transform:translateY(-3px)}}
+.lj-head h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:0;color:#F3EEE4}
+.lj-head p{margin:.1rem 0 0;font-size:.82rem;color:#B9B0A2}
+.lj-hi{font-size:.92rem;color:#E4DCCD;margin:1rem 0 .8rem;position:relative}
+.lj-list{display:grid;gap:.7rem;position:relative}
+.lj-idea{background:#FBF7EE;color:#2a2620;border-radius:4px 14px 14px 14px;padding:.9rem 1rem;border-left:3px solid var(--pc,var(--gold));animation:ljIn .35s var(--ease-out,ease) both}
+@keyframes ljIn{from{opacity:0;transform:translateY(6px)}}
+.lj-idea p{margin:0;font-size:.9rem;line-height:1.55}
+.lj-idea blockquote{margin:.6rem 0 0;padding:.55rem .75rem;background:#fff;border:1px dashed #E2D3AE;border-radius:6px;font-size:.88rem;line-height:1.55;color:#3a352d}
+.lj-add{all:unset;cursor:pointer;margin-top:.6rem;display:inline-flex;font-size:.8rem;font-weight:500;color:#4B3A12;background:#FFF0C9;border:1px solid #E2C982;border-radius:999px;padding:.3rem .8rem;transition:background-color .15s ease}
+.lj-add:hover{background:#FBE5AE}
+.lj-add:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lj-add[disabled]{cursor:default;background:#E7F4EC;border-color:#BFE1CC;color:#1E6B45}
+.lj-idea.typing>*{display:none}
+.lj-idea.typing{position:relative;min-height:2.6rem}
+.lj-idea.typing::after{content:"";position:absolute;left:1rem;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#B9A57A;box-shadow:12px 0 #B9A57A,24px 0 #B9A57A;animation:ljDots .9s ease-in-out infinite}
+@keyframes ljDots{50%{opacity:.3}}
+.lj-none{font-size:.88rem;color:#B9B0A2;margin:0}
+.lj-foot{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:1rem;position:relative}
+.lj-foot .btn{background:transparent;color:#F3EEE4;border-color:#5A5045}
+.lj-foot .btn:hover{border-color:var(--gold)}
+.lj-foot .btn[disabled]{opacity:.4;cursor:default}
+.lj-foot small{font-size:.74rem;color:#8F877A;flex:1;min-width:12rem}
+.ed-sec.flash{animation:edFlash 1.2s ease}
+@keyframes edFlash{0%{box-shadow:0 0 0 0 rgba(201,162,75,.0)}20%{box-shadow:0 0 0 4px rgba(201,162,75,.45);background:#FFFBEF}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
+@media (prefers-reduced-motion:reduce){.lj-head img,.lj-idea,.ed-sec.flash{animation:none}}
 </style>
 </head>
 <body class="intro-on" data-active="site">
@@ -1792,6 +1823,110 @@ function openSend(c){
   dlg.showModal();
 }
 
+/* ================= LITTLE JAN: ideas for Janderle, from the client's answers =================
+   Rule based and free: reads the exploration, the 8 scores, the vision and the chosen pillar.
+   Each idea has a note for Jan (studio language) and, when useful, a ready sentence in the client's language. */
+const LJ_UI={
+ en:{name:"Little Jan",sub:n=>`Ideas for ${n}'s assessment`,hi:n=>`Hi Jan! I read everything ${n} wrote. Here is what I would bring into the assessment:`,
+  more:"Another idea",add:"Add to",added:"Added",apply:"Add to the PDF",applied:"Added to the PDF",none:"I don't have more ideas for now. Everything good is already in.",
+  msg:"personal message",free:"Free ideas made from the answers. Always read and adjust them in your own voice."},
+ es:{name:"Little Jan",sub:n=>`Ideas para la evaluación de ${n}`,hi:n=>`¡Hola Jan! Leí todo lo que escribió ${n}. Esto es lo que yo traería a la evaluación:`,
+  more:"Otra idea",add:"Agregar a",added:"Agregado",apply:"Agregar al PDF",applied:"Agregado al PDF",none:"Por ahora no tengo más ideas. Lo bueno ya está adentro.",
+  msg:"mensaje personal",free:"Ideas gratis hechas con sus respuestas. Léelas y ajústalas siempre con tu propia voz."}
+};
+/* sentence of the client's text that contains one of the words */
+function ljQuote(text,words){
+  const parts=String(text||"").split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+  for(const p of parts){const n=norm(p);if(words.some(w=>new RegExp("\\b"+w+"\\b").test(n))){let q=p.replace(/[.!?]+$/,"");if(q.length>130)q=q.slice(0,127).replace(/\s+\S*$/,"")+"...";return q}}
+  return null;
+}
+const LJ_W={
+ family:"abuela abuelo abuelita mama madre papa padre hermanos hermana hermano familia grandmother grandma grandfather mom mother dad father brothers sister sisters".split(" "),
+ peace:"paz calma peace calm tranquila tranquilo".split(" "),
+ hard:"ansiedad anxiety miedo fear soledad lonely loneliness tristeza sadness comparo compare suficiente enough culpa guilt cansada tired".split(" "),
+ dream:"sueno suenos sueña dream dreams someday wish deseo".split(" "),
+ pattern:"siempre always patron pattern keep empiezo quitting".split(" "),
+ music:"musica music piano guitarra guitar boleros bachata salsa jazz canciones songs".split(" ")
+};
+function ljIdeas(c){
+  const ui=lang,cl=c.lang,sc=scores(c),srt=[...ORDER].sort((a,b)=>sc[b]-sc[a]),hi=srt[0],lo=srt[3];
+  const first=c.name.split(" ")[0],free=c.a.free||"",E=cl==="es",U=ui==="es",P=(p,l)=>pname(p,l).toLowerCase();
+  const out=[],q=w=>ljQuote(free,LJ_W[w]);
+  let t;
+  if(t=q("family"))out.push({k:"social",
+    note:U?`${first} habló de su familia: “${t}”. Es un buen puente para su pilar social.`:`${first} wrote about family: “${t}”. It's a natural bridge to the social pillar.`,
+    ins:E?`Me quedé pensando en lo que escribiste: “${t}”. Esas raíces también son parte de tu fuerza. ¿Qué tradición de tu familia te gustaría traer de vuelta este mes?`:`I keep thinking about what you wrote: “${t}”. Those roots are part of your strength too. Which family tradition would you like to bring back this month?`});
+  if(t=q("peace"))out.push({k:lo,
+    note:U?`Dijo dónde encuentra paz: “${t}”. Úsalo como punto de partida para su pilar ${P(lo,ui)} (${fmt(sc[lo])}).`:`They said where they find peace: “${t}”. Use it as the starting point for the ${P(lo,ui)} pillar (${fmt(sc[lo])}).`,
+    ins:E?`Tú misma lo escribiste: “${t}”. Empecemos ahí: una vez por semana, regresa a ese lugar a propósito y deja que sea parte de tu cuidado.`:`You wrote it yourself: “${t}”. Let's start there: once a week, go back to that place on purpose and let it be part of how you care for yourself.`});
+  if(t=q("hard"))out.push({k:"summary",
+    note:U?`Escribió algo delicado: “${t}”. Vale la pena nombrarlo con cariño en el mensaje.`:`They shared something tender: “${t}”. It's worth naming it gently in the message.`,
+    ins:E?`Gracias también por compartir esto: “${t}”. No es poca cosa decirlo, y no tienes que cargarlo sin ayuda.`:`Thank you for sharing this too: “${t}”. It takes courage to say it, and you don't have to carry it without help.`});
+  if(t=q("dream"))out.push({k:"intellectual",
+    note:U?`Tiene un sueño claro: “${t}”. Su pilar intelectual puede ser el camino hacia él.`:`There's a clear dream here: “${t}”. The intellectual pillar can be the path toward it.`,
+    ins:E?`Mencionaste tu sueño: “${t}”. Tu pilar intelectual puede acercarte: dedica 20 minutos a la semana a aprender algo que te lleve en esa dirección.`:`You named your dream: “${t}”. Your intellectual pillar can bring it closer: give 20 minutes a week to learning something that moves you in that direction.`});
+  if(t=q("pattern"))out.push({k:"summary",
+    note:U?`Notó un patrón propio: “${t}”. Reflejárselo le ayuda a verlo con amor, no con culpa.`:`They noticed their own pattern: “${t}”. Reflecting it back helps them see it with love, not guilt.`,
+    ins:E?`Me llamó la atención algo que tú misma notaste: “${t}”. Verlo ya es el primer paso. No lo vamos a cambiar con culpa, sino con pasos pequeños.`:`Something you noticed about yourself stood out to me: “${t}”. Seeing it is already the first step. We won't change it with guilt, but with small steps.`});
+  const f=c.a.focus;
+  if(f&&f!==lo)out.push({k:f,
+    note:U?`Eligió empezar por ${P(f,ui)}, aunque su pilar más bajo es ${P(lo,ui)} (${fmt(sc[lo])}). Respeta su elección y mete un hábito pequeño de ${P(lo,ui)} dentro de ${P(f,ui)}.`:`They chose to start with ${P(f,ui)}, though the lowest pillar is ${P(lo,ui)} (${fmt(sc[lo])}). Honor the choice and tuck one small ${P(lo,ui)} habit inside it.`,
+    ins:E?`Elegiste empezar por aquí, y lo respeto. Vamos a sumar algo pequeño de tu pilar ${P(lo,cl)} dentro de este mismo hábito, para que crezcan juntos.`:`You chose to start here, and I respect that. We'll add something small from your ${P(lo,cl)} pillar inside this same habit, so they grow together.`});
+  const qs=Q[cl].scale,mi=c.a.s.indexOf(Math.min(...c.a.s));
+  if(c.a.s[mi]<=4){const qp=qs[mi][0];out.push({k:qp,
+    note:U?`Su respuesta más baja fue “${Q[ui].scale[mi][1]}” (${c.a.s[mi]}/10). Ahí está el paso más concreto.`:`The lowest answer was “${Q[ui].scale[mi][1]}” (${c.a.s[mi]}/10). That's where the most concrete step is.`,
+    ins:E?`Un paso concreto para esta semana: ${PILLARS[qp][cl].practice.charAt(0).toLowerCase()+PILLARS[qp][cl].practice.slice(1)}`:`One concrete step for this week: ${PILLARS[qp][cl].practice.charAt(0).toLowerCase()+PILLARS[qp][cl].practice.slice(1)}`})}
+  if(sc[hi]>=7&&sc[hi]-sc[lo]>=2)out.push({k:hi,
+    note:U?`Su pilar más fuerte es ${P(hi,ui)} (${fmt(sc[hi])}). Úsalo como motor del más bajo.`:`The strongest pillar is ${P(hi,ui)} (${fmt(sc[hi])}). Use it as the engine for the lowest one.`,
+    ins:E?`Tu pilar ${P(hi,cl)} es tu motor. Deja que te impulse en tu pilar ${P(lo,cl)}: lo que ya haces bien te puede abrir la puerta a lo que hoy cuesta más.`:`Your ${P(hi,cl)} pillar is your engine. Let it carry you into your ${P(lo,cl)} pillar: what you already do well can open the door to what is harder today.`});
+  if(t=q("music"))out.push({k:"physical",
+    note:U?`Le gusta la música (“${t}”). Una playlist solo para moverse es un hábito fácil de empezar.`:`They love music (“${t}”). A playlist only for movement is an easy habit to start.`,
+    ins:E?`Arma una playlist con la música que te gusta y úsala solo para tus caminatas, para que tu cuerpo asocie moverse con algo que disfrutas.`:`Make a playlist of the music you love and use it only for your walks, so your body links moving with something you enjoy.`});
+  if(c.a.vision)out.push({k:"summary",
+    note:U?`Su visión a 90 días es muy concreta. Citarla en el mensaje le da un norte.`:`The 90-day vision is concrete. Quoting it gives the message a north star.`,
+    ins:E?`Me encantó tu visión: “${c.a.vision.replace(/[.!?]+$/,"")}”. Este documento es el mapa para llegar ahí.`:`I loved your vision: “${c.a.vision.replace(/[.!?]+$/,"")}”. This document is the map to get there.`});
+  /* PDF design ideas */
+  const p=persona(c);
+  p.detected.motifs.filter(m=>!p.motifs.includes(m)).forEach(m=>out.push({act:{mo:m},
+    note:U?`Mencionó ${MOTIFS[m].es.toLowerCase()} y no está en el PDF. ¿Lo agregamos a la portada?`:`They mentioned ${MOTIFS[m].en.toLowerCase()} and it isn't in the PDF. Add it to the cover?`}));
+  if(!p.motifs.length)out.push({note:U?`No escribió imágenes concretas, así que la portada usa colinas suaves. Puedes elegir símbolos en “Diseño del PDF”.`:`No concrete images in the text, so the cover uses soft hills. You can pick symbols in “PDF design”.`});
+  return out;
+}
+const LJ_STATE={};
+function littleJanHTML(c){
+  const L=LJ_UI[lang],first=c.name.split(" ")[0];
+  return `<div class="card lj" id="lj" data-id="${c.id}">
+    <div class="lj-head"><img src="img/little-jan.png" alt="" width="64" height="64"><div><h3>${esc(L.name)}</h3><p>${esc(L.sub(first))}</p></div></div>
+    <p class="lj-hi">${esc(L.hi(first))}</p>
+    <div class="lj-list" id="lj-list" aria-live="polite"></div>
+    <div class="lj-foot"><button class="btn line" type="button" id="lj-more">${esc(L.more)}</button><small>${esc(L.free)}</small></div></div>`;
+}
+function bindLittleJan(c){
+  const box=$("#lj");if(!box)return;
+  const L=LJ_UI[lang],ideas=ljIdeas(c),st=LJ_STATE[c.id]=LJ_STATE[c.id]||{shown:0,used:new Set()};
+  const list=$("#lj-list"),more=$("#lj-more");
+  const target=k=>k==="summary"?L.msg:pname(k).toLowerCase();
+  const card=(it,i)=>{const used=st.used.has(i);
+    const btn=it.ins?`<button type="button" class="lj-add" data-i="${i}" ${used?"disabled":""}>${used?"✓ "+esc(L.added):esc(L.add)+" "+esc(target(it.k))}</button>`
+      :it.act?`<button type="button" class="lj-add" data-i="${i}" ${used?"disabled":""}>${used?"✓ "+esc(L.applied):esc(L.apply)}</button>`:"";
+    return `<div class="lj-idea" ${it.k&&it.k!=="summary"?`style="--pc:${PHEX[it.k]}"`:""}><p>${esc(it.note)}</p>${it.ins?`<blockquote>${esc(it.ins)}</blockquote>`:""}${btn}</div>`};
+  const render=(animate)=>{
+    const end=Math.min(ideas.length,st.shown);
+    list.innerHTML=ideas.slice(0,end).map(card).join("")||`<p class="lj-none">${esc(L.none)}</p>`;
+    if(animate&&!reduce){const last=list.lastElementChild;if(last){last.classList.add("typing");setTimeout(()=>last.classList.remove("typing"),650)}}
+    more.disabled=end>=ideas.length;
+    $$(".lj-add",list).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,it=ideas[i];
+      if(it.ins){const ta=$(`#editor textarea[data-k="${it.k}"]`);if(ta){ta.value=ta.value.replace(/\s+$/,"")+(it.k==="summary"?"":"\n\n")+(it.k==="summary"?"":it.ins);
+        if(it.k==="summary"){const parts=ta.value.split(/\n\s*\n/);const sig=parts.length>1?parts.pop():"";ta.value=parts.concat([it.ins]).concat(sig?[sig]:[]).join("\n\n")}
+        ta.dispatchEvent(new Event("input"));const sec=ta.closest(".ed-sec");sec.classList.remove("flash");void sec.offsetWidth;sec.classList.add("flash")}}
+      if(it.act&&it.act.mo){const p=persona(c);c.theme={colors:[...p.colors],motifs:MOTIF_ORDER.filter(x=>x===it.act.mo||p.motifs.includes(x)),main:p.main};persist();const side=$("#ed-side");if(side){side.innerHTML=themeSideHTML(c);bindTheme(c)}}
+      st.used.add(i);render(false)});
+  };
+  if(!st.shown)st.shown=Math.min(3,ideas.length);
+  render(false);
+  more.onclick=()=>{st.shown=Math.min(ideas.length,st.shown+1);render(true);list.lastElementChild&&list.lastElementChild.scrollIntoView({block:"nearest",behavior:reduce?"instant":"smooth"})};
+}
+
 /* ================= DRAFT TEMPLATES ================= */
 const DRAFT={
 en:{
@@ -2173,7 +2308,7 @@ function clientHTML(c){
       <h3 style="margin-top:1.4rem">${esc(L.vision)}</h3><p style="font-size:.92rem;color:#333">${esc(c.a.vision||"-")}</p>
       <p style="font-size:.85rem;color:#555">${esc(L.focus)}: <b style="color:${PHEX[c.a.focus]||"#333"}">${esc(c.a.focus?pname(c.a.focus):"-")}</b></p></div>
   </div>
-  ${editorHTML(c)}`;
+  ${littleJanHTML(c)}${editorHTML(c)}`;
 }
 const wcount=t=>(String(t).trim().match(/\S+/g)||[]).length;
 function editorHTML(c){
@@ -2207,7 +2342,7 @@ function themeSideHTML(c){
 }
 function bindStudio(){
   $$("#studio-main [data-back]").forEach(b=>b.addEventListener("click",()=>{mode="list";$(".studio").dataset.mode="list";scrollTo({top:0,behavior:"instant"})}));
-  $$("#studio-main [data-id]").forEach(b=>b.addEventListener("click",()=>openClient(b.dataset.id)));
+  $$("#studio-main button[data-id]").forEach(b=>b.addEventListener("click",()=>openClient(b.dataset.id)));
   $$("#studio-main [data-go]").forEach(b=>b.addEventListener("click",()=>{stageF=b.dataset.go;mode="list";renderStudio();$("#side").scrollIntoView({behavior:"instant"})}));
   $$("#studio-main [data-stage]").forEach(b=>b.addEventListener("click",()=>{const c=CLIENTS.find(x=>x.id===sel);c.status=b.dataset.stage;persist();renderStudio()}));
   const ed=$("#editor");if(!ed)return;const c=CLIENTS.find(x=>x.id===ed.dataset.id),L=S[lang];
@@ -2226,6 +2361,7 @@ function bindStudio(){
     saved.innerHTML=`${esc(L.rebuilt)} <button class="mini" type="button" id="undo">${esc(L.undo)}</button>`;$("#undo").onclick=()=>{tas.forEach(x=>{x.value=undo[x.dataset.k];grow(x);wc(x)});save()}});
   $("[data-do=send]",ed).addEventListener("click",()=>{save();openSend(c)});
   bindTheme(c);
+  bindLittleJan(c);
 }
 function bindTheme(c){
   const side=$("#ed-side");if(!side)return;
