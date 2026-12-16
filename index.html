@@ -1073,6 +1073,25 @@ textarea.short{min-height:150px}
 .sd-steps .btn[disabled]{opacity:.45;cursor:default}
 .sd-demo{font-size:.74rem;color:#7a756c;margin:0;line-height:1.45}
 @media (max-width:600px){.sd-steps li{grid-template-columns:1.8rem 1fr}.sd-steps li>:last-child{grid-column:1/-1}.sd-acts{justify-content:stretch}.sd-acts .btn{flex:1;justify-content:center}}
+
+/* document language */
+.dlang{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem}
+.pdf-bar .dlang{margin-left:1.2rem;color:#bbb}
+.seg2.dk{background:#2A2723}
+.seg2.dk button{color:#bbb}
+.seg2.dk button[aria-checked="true"]{background:var(--gold);color:#111}
+.ed-meta{display:grid;justify-items:end;gap:.3rem}
+.dl-wrap{display:grid;justify-items:end;gap:.2rem}
+.dl-wrap .seg2.dk{background:#F2F0EB}
+.dl-wrap .seg2.dk button{color:#555}
+.dl-wrap .seg2.dk button[aria-checked="true"]{background:var(--ink);color:#fff}
+.dl-wrap .dl-h{font-weight:700;color:#333}
+.dl-wrap small{font-size:.72rem;color:#888}
+.btn .pl{font-size:.66rem;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;border-radius:4px;padding:0 .25rem;margin-left:.3rem;opacity:.7}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,20px);max-width:min(520px,calc(100vw - 2rem));background:#1A1A1A;color:#fff;font-size:.85rem;line-height:1.45;padding:.8rem 1.1rem;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;z-index:80;transition:opacity .25s ease,transform .3s var(--ease-out,ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.pdf-bar{flex-wrap:wrap}.pdf-bar .dlang{margin-left:0;order:3;width:100%}.ed-meta,.dl-wrap{justify-items:start}}
+@media print{.toast{display:none}}
 /* ================= LITTLE JAN ================= */
 .lj{background:linear-gradient(180deg,#1A1714 0,#14110F 100%);color:#F3EEE4;border-color:#2C2620;position:relative;overflow:hidden}
 .lj::before{content:"";position:absolute;inset:-40% -10% auto auto;width:360px;height:360px;background:radial-gradient(circle,rgba(201,162,75,.18),transparent 65%);pointer-events:none}
@@ -1738,12 +1757,12 @@ const paras=t=>String(t||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
 function coverHTML(c,p,pal,P){
   return `<div class="pg cover ${pal.dark?"dk":"lt"}" style="--bg:${pal.bg};--ink:${pal.ink};--ac:${pal.accent}">
     <img class="cv-logo" src="img/logo-full.png" alt="Janderle Reyes, Inner and Outer Balance">
-    <div class="cv-mid"><p class="cv-k">${esc(P.title)}</p><h1>${esc(c.name)}</h1><p class="cv-d">${esc(longDate(c.date,c.lang))}</p><p class="cv-prep">${esc(P.prep)}</p></div>
+    <div class="cv-mid"><p class="cv-k">${esc(P.title)}</p><h1>${esc(c.name)}</h1><p class="cv-d">${esc(longDate(c.date,docLang(c)))}</p><p class="cv-prep">${esc(P.prep)}</p></div>
     ${scene(p,pal)}</div>`;
 }
 /* the blocks that flow across the inner pages */
 function pdfBlocks(c,p,pal){
-  const l=c.lang,P=PT[l],D=DRAFT[l],sc=scores(c),d=c.draft||makeDraft(c);
+  const l=docLang(c),P=PT[l],D=DRAFT[l],sc=scores(c),d=c.draft||makeDraft(c);
   const sorted=[...ORDER].sort((a,b)=>sc[b]-sc[a]),bal=ORDER.reduce((a,q)=>a+sc[q],0)/4;
   const B=[];
   B.push({cls:"h",html:`<h2>${esc(P.msg)}</h2>`,keep:1});
@@ -1763,7 +1782,7 @@ function pdfBlocks(c,p,pal){
   return B;
 }
 function worldHTML(c,p,pal){
-  const l=c.lang,P=PT[l],{found,top}=analyze(c.a.free);
+  const l=docLang(c),P=PT[l],{found,top}=analyze(c.a.free);
   const words=[];Object.values(found).forEach(m=>[...m.keys()].forEach(w=>{if(!words.includes(w))words.push(w)}));
   top.forEach(([w])=>{if(!words.includes(w))words.push(w)});
   return `<div class="pg world" style="--bg:${pal.soft};--ac:${pal.deep}">
@@ -1778,7 +1797,7 @@ function worldHTML(c,p,pal){
     <p class="disc">${esc(P.disc)}</p></div></div>`;
 }
 function pageShell(c,p,pal,n){
-  const P=PT[c.lang];
+  const P=PT[docLang(c)];
   return `<div class="pg inner" style="--ac:${pal.deep};--ln:${pal.line}">
     <div class="pg-top"><span class="ic-row">${p.motifs.slice(0,4).map(k=>icon(k,18)).join("")||icon("pillars",18)}</span><span>${esc(c.name)}</span></div>
     <div class="pg-in flow"></div>
@@ -1787,10 +1806,11 @@ function pageShell(c,p,pal,n){
 /* lay the blocks out page by page so every page keeps its frame */
 async function renderPDF(id,autoPrint){
   const c=CLIENTS.find(x=>x.id===id),host=$("#pdf");if(!c){host.innerHTML="<p class='empty'>-</p>";return}
-  const P=PT[c.lang],p=persona(c),pal=palette(p);
-  document.title=(c.lang==="es"?"Evaluacion de balance - ":"Balance assessment - ")+c.name;
-  $("#pdf-bar").innerHTML=`<a class="back" href="#studio/${c.id}">${esc(P.back)}</a><span class="hint">${esc(P.hint)}</span><button class="btn dark" type="button" id="pdf-print">${esc(P.print)}</button>`;
+  const U=PT[lang],dl=docLang(c);
+  document.title=(dl==="es"?"Evaluacion de balance - ":"Balance assessment - ")+c.name;
+  $("#pdf-bar").innerHTML=`<a class="back" href="#studio/${c.id}">${esc(U.back)}</a>${docLangHTML(c)}<span class="hint">${esc(U.hint)}</span><button class="btn dark" type="button" id="pdf-print">${esc(U.print)}</button>`;
   $("#pdf-print").onclick=()=>print();
+  bindDocLang(c,()=>renderPDF(id));
   host.innerHTML=`<div class="doc" id="doc"></div>`;
   const doc=$("#doc");
   await buildDoc(c,doc);
@@ -1799,7 +1819,7 @@ async function renderPDF(id,autoPrint){
 }
 /* fills a container with the cover, the paginated inner pages and the closing page */
 async function buildDoc(c,doc){
-  const P=PT[c.lang],p=persona(c),pal=palette(p);
+  const P=PT[docLang(c)],p=persona(c),pal=palette(p);
   doc.innerHTML=coverHTML(c,p,pal,P);
   try{await document.fonts.ready}catch(e){}
   await Promise.all($$("img",doc).map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
@@ -1824,6 +1844,26 @@ addEventListener("resize",()=>{if(document.body.dataset.active==="pdf")fitDoc()}
 addEventListener("afterprint",()=>{const d=$("#doc");d&&fitDoc()});
 addEventListener("beforeprint",()=>{const d=$("#doc");if(d)d.style.zoom=""});
 
+/* ================= DOCUMENT LANGUAGE =================
+   The PDF, report and message default to the language the client answered in; Jan can switch it. */
+const DL={en:{h:"PDF language",es:"Spanish",en:"English",ans:(n,l)=>`${n} answered in ${l==="es"?"Spanish":"English"}`,kept:"Your edited texts stay as you wrote them. Use “Write draft again” to get them in the new language."},
+ es:{h:"Idioma del PDF",es:"Español",en:"Inglés",ans:(n,l)=>`${n} contestó en ${l==="es"?"español":"inglés"}`,kept:"Tus textos editados se quedan como los escribiste. Usa “Volver a escribir el borrador” para tenerlos en el otro idioma."}};
+function docLang(c){return c.pdfLang||c.lang}
+function docLangHTML(c){const L=DL[lang],dl=docLang(c);
+  return `<span class="dlang"><span class="dl-h">${esc(L.h)}</span><span class="seg2 dk" role="radiogroup" aria-label="${esc(L.h)}">${["es","en"].map(k=>`<button type="button" role="radio" aria-checked="${dl===k}" data-dl="${k}">${esc(L[k])}</button>`).join("")}</span></span>`}
+const sameDraft=(a,b)=>a&&b&&["summary",...ORDER].every(k=>(a[k]||"").trim()===(b[k]||"").trim());
+function setDocLang(c,l){
+  const old=docLang(c);if(l===old)return null;
+  let note=null;
+  if(!c.draft||sameDraft(c.draft,makeDraft(c,old)))c.draft=null;else note=DL[lang].kept;
+  c.pdfLang=l===c.lang?undefined:l;persist();return note;
+}
+function bindDocLang(c,after){
+  $$("[data-dl]").forEach(b=>b.onclick=()=>{const note=setDocLang(c,b.dataset.dl);after();if(note)toast(note)});
+}
+function toast(msg){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),5200)}
+
 /* ================= SEND TO CLIENT ================= */
 const SEND={
  en:{h:"Send the assessment",to:"To",subj:"Subject",msg:"Message",s1:"Download the PDF",s1b:"Opens the document in a new tab. Save it as PDF.",
@@ -1840,7 +1880,7 @@ const SEND={
   body:(n,ex)=>`Hola ${n},\n\nGracias por tomarte el tiempo de contestar la evaluación con tanta honestidad. Te adjunto tu evaluación personal de balance en PDF: tu rueda de balance, lo que veo en cada uno de tus cuatro pilares y una página hecha con los colores e imágenes que escribiste.\n\nLéela con calma y, cuando estés lista, agendemos una sesión para elegir juntas tu primer paso: janderlereyes.com/book-online\n\nCon cariño,\nJanderle`}
 };
 function openSend(c){
-  const L=SEND[lang],cl=SEND[c.lang],first=c.name.split(" ")[0],d=c.draft||makeDraft(c);
+  const L=SEND[lang],cl=SEND[docLang(c)],first=c.name.split(" ")[0],d=c.draft||makeDraft(c);
   const ex="";
   let dlg=$("#send-dlg");if(!dlg){dlg=document.createElement("dialog");dlg.id="send-dlg";dlg.className="send-dlg";document.body.appendChild(dlg)}
   dlg.innerHTML=`<form method="dialog" class="sd">
@@ -1888,7 +1928,7 @@ const LJ_W={
  music:"musica music piano guitarra guitar boleros bachata salsa jazz canciones songs".split(" ")
 };
 function ljIdeas(c){
-  const ui=lang,cl=c.lang,sc=scores(c),srt=[...ORDER].sort((a,b)=>sc[b]-sc[a]),hi=srt[0],lo=srt[3];
+  const ui=lang,cl=docLang(c),sc=scores(c),srt=[...ORDER].sort((a,b)=>sc[b]-sc[a]),hi=srt[0],lo=srt[3];
   const first=c.name.split(" ")[0],free=c.a.free||"",E=cl==="es",U=ui==="es",P=(p,l)=>pname(p,l).toLowerCase();
   const out=[],q=w=>ljQuote(free,LJ_W[w]);
   let t;
@@ -2262,7 +2302,7 @@ function highlight(text,found){
   const all=new Set();Object.values(found).forEach(m=>m.forEach((_,w)=>all.add(w)));
   return esc(text).replace(/[A-Za-zÀ-ÿñÑ]+/g,w=>all.has(norm(w))?`<mark>${w}</mark>`:w);
 }
-function makeDraft(c,l=c.lang){
+function makeDraft(c,l=docLang(c)){
   const D=DRAFT[l],sc=scores(c),sorted=[...ORDER].sort((a,b)=>sc[b]-sc[a]),hi=sorted[0],lo=sorted[3];
   const band=v=>v<=4.5?"low":v<8?"mid":"high";
   const first=c.name.split(" ")[0];
@@ -2351,20 +2391,20 @@ function clientHTML(c){
 }
 const wcount=t=>(String(t).trim().match(/\S+/g)||[]).length;
 function editorHTML(c){
-  const L=S[lang],sc=scores(c),d=c.draft||makeDraft(c),D=DRAFT[c.lang];
+  const L=S[lang],sc=scores(c),d=c.draft||makeDraft(c),D=DRAFT[docLang(c)];
   const sec=(k,label,extra="")=>`<section class="ed-sec" ${k!=="summary"?`style="--pc:${PHEX[k]}"`:""}><header><span class="lab">${k!=="summary"?"<i></i>":""}${esc(label)}</span>${extra}
     <button class="mini" type="button" data-re="${k}">${esc(L.reOne)}</button></header>
     ${k!=="summary"?`<span class="ed-trk"><i style="width:${sc[k]*10}%"></i></span>`:""}
     <textarea data-k="${k}" rows="3" aria-label="${esc(label)}">${esc(d[k])}</textarea><footer class="wc"><span>${wcount(d[k])}</span> ${esc(L.wc)}</footer></section>`;
   return `<div class="card ed" id="editor" data-id="${c.id}">
-    <div class="ed-top"><div><h3>${esc(L.draftH)}</h3><p class="sub">${esc(L.draftNote)}</p></div><p class="autosave" id="saved" role="status">${esc(L.auto)}</p></div>
+    <div class="ed-top"><div><h3>${esc(L.draftH)}</h3><p class="sub">${esc(L.draftNote)}</p></div><div class="ed-meta"><div class="dl-wrap">${docLangHTML(c)}<small>${esc(DL[lang].ans(c.name.split(" ")[0],c.lang))}</small></div><p class="autosave" id="saved" role="status">${esc(L.auto)}</p></div></div>
     <div class="ed-grid"><div class="ed-main">
       ${sec("summary",L.summary)}
       ${ORDER.map(p=>sec(p,pname(p),`<span class="chip">${fmt(sc[p])}/10, ${esc(D.band[BANDW(sc[p])])}</span>`)).join("")}
     </div>
     <aside class="ed-side" id="ed-side">${themeSideHTML(c)}</aside></div>
     <div class="ed-bar"><button class="btn line" type="button" data-do="rebuild">${esc(L.rebuild)}</button><span class="sp"></span>
-      <a class="btn line" href="#pdf/${c.id}">${esc(L.preview)}</a><button class="btn dark" type="button" data-do="send">${esc(L.sendBtn)}</button></div>
+      <a class="btn line" href="#pdf/${c.id}">${esc(L.preview)} <span class="pl">${docLang(c).toUpperCase()}</span></a><button class="btn dark" type="button" data-do="send">${esc(L.sendBtn)}</button></div>
   </div>`;
 }
 function themeSideHTML(c){
@@ -2408,6 +2448,7 @@ function bindStudio(){
   $("[data-do=send]",ed).addEventListener("click",()=>{save();openSend(c)});
   bindTheme(c);
   bindLittleJan(c);
+  bindDocLang(c,()=>{const y=scrollY;renderStudio();scrollTo({top:y,behavior:"instant"})});
 }
 /* live PDF preview in the studio: pages rebuilt on every change, new symbols animate in */
 const MINI={page:0,prev:null,token:0,c:null};
@@ -2438,7 +2479,7 @@ async function refreshMini(c){
 function previewCover(c,main){
   const m=$("#mini");if(!m)return;const cur=$(".pg.cover:not(.out)",m);if(!cur)return;
   const p=persona(c);if(main)p.main=main;const pal=palette(p);
-  const t=document.createElement("div");t.innerHTML=coverHTML(c,p,pal,PT[c.lang]);const pg=t.firstElementChild;
+  const t=document.createElement("div");t.innerHTML=coverHTML(c,p,pal,PT[docLang(c)]);const pg=t.firstElementChild;
   pg.style.zoom=miniZoom();pg.classList.add("in","peek");
   $$(".pg.peek",m).forEach(x=>x.remove());m.appendChild(pg);if(MINI.page===0)requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add("on")));
 }
@@ -2469,7 +2510,7 @@ function bindThemeCtl(c){
 /* ================= REPORT ================= */
 function renderReport(id){
   const c=CLIENTS.find(x=>x.id===id),r=$("#report");if(!c){r.innerHTML="<p class='empty'>-</p>";return}
-  const l=c.lang,sc=scores(c),d=c.draft||makeDraft(c),D=DRAFT[l];
+  const l=docLang(c),sc=scores(c),d=c.draft||makeDraft(c),D=DRAFT[l];
   const band=v=>v<=4.5?"low":v<8?"mid":"high";
   const pp=persona(c),pal=palette(pp);
   const pb=$('[data-view="report"] .right .btn');if(pb){pb.removeAttribute("onclick");pb.onclick=()=>{location.hash="#pdf/"+c.id}}
